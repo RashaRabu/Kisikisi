@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ruang Belajar SKI XI</title>
+<style>
+:root{--navy:#17324d;--blue:#245b83;--gold:#e7b85c;--bg:#f3f6fa;--ink:#182536;--muted:#64748b;--white:#fff;--green:#16845b;--red:#c24141}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(130deg,#142b43,#28618a);color:white;padding:28px 18px 24px}
+.wrap{max-width:980px;margin:auto;padding:0 16px}header .wrap{padding:0 16px}
+.kicker{color:#f5d58f;font-size:.78rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+h1{font-size:clamp(1.8rem,5vw,2.7rem);line-height:1.12;margin:8px 0}
+header p{max-width:680px;color:#e2edf6;margin:8px 0 0}
+.stats{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}.stat{background:#ffffff18;border:1px solid #ffffff30;border-radius:12px;padding:8px 12px;font-size:.9rem}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #dbe3ec;display:flex;gap:6px;overflow:auto;padding:10px max(16px,calc((100vw - 948px)/2))}
+nav button{white-space:nowrap;border:0;background:transparent;color:#536477;padding:10px 13px;border-radius:9px;font-weight:700;cursor:pointer}
+nav button.active{background:#e7f0f8;color:var(--navy)}
+main{padding:22px 0 50px}.panel{display:none}.panel.active{display:block}
+.card{background:white;border:1px solid #e1e8f0;border-radius:16px;padding:18px;margin:0 0 15px;box-shadow:0 3px 12px #19324b08}
+h2{font-size:1.35rem;color:var(--navy);margin:0 0 10px}h3{font-size:1.05rem;margin:0 0 7px;color:var(--blue)}
+.small{font-size:.88rem;color:var(--muted)}.pill{display:inline-block;border-radius:30px;background:#edf4fa;color:#285778;padding:3px 9px;font-size:.76rem;font-weight:800;margin:2px}
+ul{padding-left:21px;margin:8px 0}li{margin:5px 0}.memory{background:#fff8e8;border-left:4px solid var(--gold);padding:12px 14px;border-radius:8px;margin-top:12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+button,.btn{cursor:pointer}.primary{background:var(--navy);color:#fff;border:0;padding:11px 16px;border-radius:10px;font-weight:750}
+.secondary{background:#edf3f8;color:var(--navy);border:1px solid #d8e3ed;padding:10px 14px;border-radius:10px;font-weight:700}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.progress{height:9px;background:#e8edf2;border-radius:20px;overflow:hidden;margin:12px 0}.progress span{display:block;height:100%;background:var(--green);width:0}
+.flash{min-height:190px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:linear-gradient(145deg,#f4f8fc,#e8f1f8);border:1px solid #dce7f0;border-radius:15px;padding:22px;cursor:pointer}
+.flash .front{font-size:1.25rem;font-weight:800;color:var(--navy)}.flash .back{font-size:1.05rem;margin-top:14px}
+.qmeta{color:var(--muted);font-size:.85rem;font-weight:700}.question{font-size:1.13rem;font-weight:750;margin:10px 0 15px}
+.option{display:block;width:100%;text-align:left;background:#fff;border:1px solid #dbe4ed;border-radius:10px;padding:12px;margin:8px 0;color:var(--ink);font:inherit}
+.option:hover{border-color:#7298b8;background:#f6fafe}.option.correct{border-color:#16845b;background:#eaf8f1}.option.wrong{border-color:#c24141;background:#fff0f0}
+.feedback{padding:12px;border-radius:10px;margin:12px 0;background:#f1f5f9}.feedback.good{background:#eaf8f1}.feedback.bad{background:#fff0f0}
+input[type=search]{width:100%;padding:12px;border:1px solid #d5e0e9;border-radius:10px;font:inherit;margin:8px 0 14px}
+footer{text-align:center;color:var(--muted);padding:25px;font-size:.85rem}
+@media(max-width:560px){.card{padding:15px}header{padding-top:23px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="kicker">Teman belajar SKI • Kelas XI</div>
+<h1>Ruang Belajar<br>3 Daulah Islam</h1>
+<p>Belajar dengan ringkasan, kata kunci, kartu hafalan, dan latihan 40 soal sesuai kisi-kisi ASAS semester.</p>
+<div class="stats"><div class="stat">📚 3 Daulah</div><div class="stat">🧠 Kartu hafalan</div><div class="stat">✍️ 40 soal latihan</div></div>
+</div></header>
+<nav>
+<button class="active" data-tab="materi">📖 Materi</button><button data-tab="flash">🧠 Hafalan</button><button data-tab="quiz">✍️ Latihan soal</button><button data-tab="strategi">🎯 Strategi ujian</button>
+</nav>
+<main class="wrap">
+<section id="materi" class="panel active">
+<div class="card"><h2>Mulai dari peta besarnya</h2><p>Tiga daulah ini berkembang di wilayah dan masa yang berbeda. Pegang dahulu ciri pembeda utamanya, baru hafalkan tokoh dan peristiwanya.</p>
+<div class="grid"><div><span class="pill">Turki</span><h3>Usmani</h3><p class="small">Kekuatan militer, penaklukan Konstantinopel, dan arsitektur monumental.</p></div><div><span class="pill">Persia / Iran</span><h3>Syafawi</h3><p class="small">Berasal dari tarekat Safawiyah; Syah Ismail I dan Abbas I menjadi tokoh penting.</p></div><div><span class="pill">India</span><h3>Mughal</h3><p class="small">Babur mendirikan kerajaan; Akbar memperkuat persatuan; warisan arsitektur besar.</p></div></div></div>
+
+<div class="card"><h2>A. Daulah Usmani <span class="pill">14 soal</span></h2>
+<h3>1. Berdiri dan berkembang</h3><ul>
+<li>Bangsa Turki dari kelompok Kayi berpindah dari Turkistan menuju Anatolia.</li>
+<li>Ertughrul membantu Sultan Alauddin I dari Kesultanan Seljuk. Putranya, Osman I, kemudian menjadi tokoh pendiri Daulah Usmani.</li>
+<li>Nama Usmani/Ottoman berasal dari nama Osman. Anatolia menjadi basis awal kekuasaan.</li>
+<li>Perpindahan dan melemahnya kekuasaan Seljuk membuka peluang bagi munculnya kekuatan baru.</li></ul>
+<h3>2. Tokoh dan peristiwa penting</h3><ul>
+<li><b>Murad I:</b> memperkuat organisasi dan strategi militer Usmani, termasuk pasukan elit Janissari.</li>
+<li><b>Bayazid I:</b> dikenal dengan julukan Yildirim/Petir. Perselisihannya dengan Timur Lenk berujung pada kekalahan Usmani di Ankara (1402).</li>
+<li><b>Muhammad I:</b> memulihkan dan menyatukan kembali kekuasaan setelah masa perpecahan.</li>
+<li><b>Murad II:</b> memperkuat kembali Usmani dan menyiapkan kondisi bagi penaklukan Konstantinopel.</li>
+<li><b>Muhammad II / Al-Fatih:</b> menaklukkan Konstantinopel pada 1453. Peristiwa ini memperluas pengaruh Usmani dan mengubah kota itu menjadi pusat penting pemerintahan Islam.</li>
+<li><b>Sulaiman I / Al-Qanuni:</b> dikenal di Eropa sebagai <i>The Magnificent</i>; memperluas wilayah dan memperkuat hukum serta administrasi.</li></ul>
+<h3>3. Diplomasi, ilmu, kemunduran, warisan</h3><ul>
+<li>Muhammad I menjalin hubungan diplomatik dengan Byzantium dan Venesia untuk menjaga kepentingan politik serta stabilitas.</li>
+<li>Pembangunan istana dan lembaga pendidikan mendukung perkembangan ilmu pengetahuan.</li>
+<li>Kemunduran dipengaruhi gabungan faktor internal (masalah kepemimpinan, administrasi, militer) dan eksternal (tekanan Eropa, perang, perubahan ekonomi-politik). Sekularisme berarti paham yang memisahkan urusan agama dari urusan negara/publik.</li>
+<li>Warisan arsitektur Usmani antara lain masjid, kompleks sosial-keagamaan, istana, dan bangunan publik. Arsitek yang perlu dikenali dari kisi-kisi: <b>Mimar Sinan</b>.</li></ul>
+<div class="memory"><b>Jembatan hafalan tokoh:</b> Murad I = militer; Bayazid I = konflik Timur Lenk; Muhammad I = pemulihan; Murad II = penguatan; Al-Fatih = Konstantinopel; Sulaiman = The Magnificent.</div>
+</div>
+
+<div class="card"><h2>B. Daulah Syafawi <span class="pill">13 soal</span></h2>
+<h3>1. Awal berdiri dan Tarekat Safawiyah</h3><ul>
+<li>Daulah Syafawi berawal dari Tarekat Safawiyah di Ardabil, Persia. Gerakan keagamaan itu berkembang menjadi gerakan politik dan kekuatan pemerintahan.</li>
+<li><b>Syah Ismail I</b> mendirikan Daulah Syafawi pada 1501 dan menjadikan Syiah Dua Belas Imam sebagai mazhab resmi negara.</li>
+<li>Dalam proses perkembangan, terdapat ketegangan dengan kelompok-kelompok Turkoman, termasuk kelompok yang berkaitan dengan Juneyd.</li></ul>
+<h3>2. Masa kejayaan</h3><ul>
+<li><b>Syah Ismail I:</b> menyatukan wilayah Persia dan memperluas kekuasaan awal Syafawi.</li>
+<li><b>Syah Abbas I:</b> membawa Syafawi ke masa kejayaan melalui pembenahan militer, pemerintahan, perdagangan, dan pembangunan. Ia memajukan Isfahan sebagai ibu kota yang megah.</li>
+<li>Isfahan dikenal dengan julukan “separuh dunia” karena keindahan kota, masjid, lapangan, jembatan, dan bangunannya.</li>
+<li>Ilmu pengetahuan dan seni berkembang; tokoh ilmuwan yang sering dikaitkan dengan masa Syafawi antara lain Bahauddin al-Amili dan Mir Damad.</li></ul>
+<h3>3. Kemunduran dan warisan</h3><ul>
+<li>Konflik berkepanjangan dengan Turki Usmani melemahkan kekuatan Syafawi.</li>
+<li>Ketika pemerintahan melemah, konflik internal dan tekanan dari kerajaan pesaing mempercepat kemunduran.</li>
+<li>Warisan Syafawi tampak pada identitas keagamaan nasional Iran, seni karpet Persia, arsitektur, dan tradisi budaya Persia.</li>
+<li>Hubungan dengan Mughal: bantuan militer Syafawi kepada Babur dapat dipahami dalam konteks kepentingan politik, hubungan dinasti, dan persaingan kekuatan regional.</li></ul>
+<div class="memory"><b>Jembatan hafalan:</b> Ismail I = pendiri dan pembentukan negara; Abbas I = puncak kejayaan dan Isfahan; Usmani = rival utama; karpet Persia = warisan seni.</div>
+</div>
+
+<div class="card"><h2>C. Daulah Mughal <span class="pill">13 soal</span></h2>
+<h3>1. Berdiri</h3><ul>
+<li><b>Babur</b> mendirikan Daulah Mughal di India setelah kemenangan dalam Pertempuran Panipat I (1526) melawan Ibrahim Lodi.</li>
+<li>Babur memanfaatkan dukungan dan undangan dari pihak-pihak yang berkonflik dengan Kesultanan Delhi/Lodi. Perpecahan politik di India membantu membuka peluang penaklukan.</li>
+<li>Dalam kisi-kisi disebut hubungan Alam Khan dan Daulat Khan dengan strategi Babur; pahami bahwa konflik internal Lodi ikut memudahkan Babur.</li></ul>
+<h3>2. Kepemimpinan Akbar</h3><ul>
+<li><b>Akbar</b> memperkuat pemerintahan dengan mengonsolidasikan wilayah dan merangkul berbagai kelompok etnis serta agama.</li>
+<li>Konsep <b>Din-i Ilahi</b> diperkenalkan pada masa Akbar sebagai gagasan yang menekankan unsur moral dan penyatuan; bukan agama mayoritas yang menggantikan seluruh agama di India.</li>
+<li>Kebijakan toleransi dan pelibatan kelompok berbeda membantu stabilitas politik kerajaan.</li></ul>
+<h3>3. Kemajuan, warisan, kemunduran</h3><ul>
+<li>Penguasa Mughal memberi perhatian pada pendidikan, ilmu pengetahuan, sastra, seni, dan pembangunan.</li>
+<li>Bangunan penting: <b>Taj Mahal</b> (Shah Jahan), <b>Fatehpur Sikri</b> (Akbar), serta <b>Benteng Agra</b> yang pembangunannya dikembangkan pada masa Akbar dan penerusnya. Kenali bangunan dari ciri visualnya.</li>
+<li>Urutan penguasa utama: Babur → Humayun → Akbar → Jahangir → Shah Jahan → Aurangzeb.</li>
+<li>Kemunduran dipengaruhi faktor internal (perebutan takhta, konflik, lemahnya pemerintahan pusat) dan eksternal (pemberontakan daerah serta ekspansi kekuatan Eropa/Britania).</li>
+<li>India memiliki masyarakat majemuk: Hindu, Islam, Sikh, Buddha, Jain, Kristen, dan tradisi keagamaan lainnya.</li></ul>
+<div class="memory"><b>Jembatan hafalan:</b> Babur = pendiri; Akbar = konsolidasi dan Din-i Ilahi; Shah Jahan = Taj Mahal; Aurangzeb = penguasa terakhir dalam urutan enam tokoh utama yang perlu diingat.</div>
+</div>
+<div class="card"><h2>Catatan penting</h2><p class="small">Ringkasan ini mengembangkan pokok-pokok yang tertulis pada foto kisi-kisi agar mudah dipelajari. Beberapa butir kisi-kisi hanya menyebut topik, bukan jawaban rinci. Karena itu, uraian penjelas di atas merupakan materi bantu belajar dan bukan kutipan jawaban resmi guru. Ikuti penekanan guru jika ada perbedaan istilah atau detail.</p></div>
+</section>
+
+<section id="flash" class="panel">
+<div class="card"><h2>Kartu hafalan aktif</h2><p class="small">Baca pertanyaan, coba jawab dari ingatan, lalu tekan kartu untuk membuka jawabannya.</p>
+<div class="row"><label for="deck">Pilih materi:</label><select id="deck" class="secondary"><option value="all">Semua daulah</option><option value="usmani">Usmani</option><option value="syafawi">Syafawi</option><option value="mughal">Mughal</option></select></div>
+<div class="progress"><span id="flashProgress"></span></div><div class="small" id="flashCount"></div>
+<div class="flash" id="flashCard" tabindex="0"><div class="front" id="flashFront"></div><div class="back" id="flashBack" hidden></div><div class="small" style="margin-top:15px">Ketuk untuk membalik kartu</div></div>
+<div class="row" style="justify-content:space-between;margin-top:12px"><button class="secondary" id="prevCard">← Sebelumnya</button><button class="primary" id="nextCard">Berikutnya →</button></div></div>
+</section>
+
+<section id="quiz" class="panel">
+<div class="card"><h2>Latihan 40 soal</h2><p class="small">Jumlah soal mengikuti kisi-kisi: 14 Usmani, 13 Syafawi, dan 13 Mughal. Pilih jawaban untuk melihat pembahasan singkat. Soal dapat diacak.</p>
+<div class="row"><button class="primary" id="startQuiz">Mulai / Ulangi latihan</button><button class="secondary" id="shuffleQuiz">Acak urutan soal</button></div>
+<div class="progress"><span id="quizProgress"></span></div><div id="quizArea"><p class="small">Tekan “Mulai latihan” untuk mengerjakan soal.</p></div></div>
+</section>
+
+<section id="strategi" class="panel">
+<div class="card"><h2>Strategi belajar 30 menit</h2><ol>
+<li><b>5 menit:</b> hafalkan peta besar: Usmani–Turki, Syafawi–Persia, Mughal–India.</li>
+<li><b>10 menit:</b> pelajari tokoh dan kata kunci tiap daulah. Jangan hanya menghafal nama; hubungkan tokoh dengan peristiwa.</li>
+<li><b>10 menit:</b> kerjakan latihan tanpa melihat materi. Baca pembahasan setiap jawaban.</li>
+<li><b>5 menit:</b> ulangi kartu yang belum bisa dijawab. Coba jelaskan dengan kata-kata sendiri.</li></ol>
+<div class="memory"><b>Rumus ingat:</b> Tokoh → tindakan → dampak. Contoh: Al-Fatih → menaklukkan Konstantinopel → memperluas pengaruh Usmani.</div></div>
+<div class="card"><h2>Trik membedakan tiga daulah</h2><ul><li>Jika soal menyebut Konstantinopel, Janissari, Timur Lenk, atau Mimar Sinan: arahkan ke <b>Usmani</b>.</li><li>Jika menyebut Tarekat Safawiyah, Syah Ismail, Abbas I, Isfahan, atau karpet Persia: arahkan ke <b>Syafawi</b>.</li><li>Jika menyebut Babur, Akbar, Din-i Ilahi, Taj Mahal, atau India: arahkan ke <b>Mughal</b>.</li></ul></div>
+</section>
+</main><footer>Ruang Belajar SKI XI • Belajar sedikit demi sedikit, ulangi sampai melekat.</footer>
+<script>
+const cards=[
+['usmani','Dari mana suku Kayi berpindah?','Dari Turkistan menuju Anatolia.'],['usmani','Siapa tokoh yang membantu Sultan Alauddin I?','Ertughrul.'],['usmani','Siapa pendiri Daulah Usmani?','Osman I.'],['usmani','Apa peran Murad I?','Memperkuat organisasi dan strategi militer Usmani.'],['usmani','Apa julukan Bayazid I?','Yildirim, yang berarti Petir.'],['usmani','Dengan siapa Bayazid I berselisih?','Timur Lenk.'],['usmani','Apa dampak kekalahan Usmani di Ankara (1402)?','Kekuasaan Usmani melemah dan mengalami perpecahan sementara.'],['usmani','Apa peran Muhammad I?','Memulihkan dan menyatukan kembali kekuasaan Usmani.'],['usmani','Apa pencapaian Muhammad II/Al-Fatih?','Menaklukkan Konstantinopel pada 1453.'],['usmani','Siapa yang dikenal sebagai The Magnificent?','Sulaiman I / Al-Qanuni.'],['usmani','Apa arti sekularisme?','Paham pemisahan urusan agama dari urusan negara/publik.'],['usmani','Siapa arsitek besar Usmani yang perlu dikenal?','Mimar Sinan.'],
+['syafawi','Daulah Syafawi berasal dari gerakan apa?','Tarekat Safawiyah di Ardabil.'],['syafawi','Siapa pendiri Daulah Syafawi?','Syah Ismail I.'],['syafawi','Kapan Syah Ismail I mendirikan Daulah Syafawi?','1501.'],['syafawi','Apa mazhab resmi negara Syafawi?','Syiah Dua Belas Imam.'],['syafawi','Siapa penguasa yang membawa Syafawi ke puncak kejayaan?','Syah Abbas I.'],['syafawi','Kota apa yang dimajukan sebagai ibu kota Syafawi?','Isfahan.'],['syafawi','Apa julukan Isfahan?','“Separuh dunia”, karena keindahan dan kemegahan kotanya.'],['syafawi','Sebutkan satu ilmuwan masa Syafawi.','Bahauddin al-Amili atau Mir Damad.'],['syafawi','Apa salah satu penyebab kemunduran Syafawi?','Konflik berkepanjangan dengan Turki Usmani dan masalah internal.'],['syafawi','Apa warisan seni Syafawi yang terkenal?','Seni karpet Persia.'],['syafawi','Apa pengaruh Syafawi terhadap Iran?','Memperkuat identitas keagamaan nasional Iran.'],
+['mughal','Siapa pendiri Daulah Mughal?','Babur.'],['mughal','Kapan Babur mendirikan kekuasaan Mughal di India?','Setelah kemenangan Panipat I pada 1526.'],['mughal','Siapa lawan Babur di Panipat I?','Ibrahim Lodi.'],['mughal','Apa yang membantu Babur menaklukkan India Utara?','Perpecahan politik dan konflik internal Kesultanan Lodi/Delhi.'],['mughal','Apa peran Akbar?','Memperkuat kerajaan dan mempersatukan berbagai kelompok.'],['mughal','Apa nama gagasan yang diperkenalkan Akbar?','Din-i Ilahi.'],['mughal','Siapa penguasa yang membangun Taj Mahal?','Shah Jahan.'],['mughal','Bangunan apa yang dikaitkan dengan Akbar di Fatehpur Sikri?','Kompleks kota dan bangunan kerajaan Fatehpur Sikri.'],['mughal','Sebutkan urutan enam penguasa utama Mughal.','Babur, Humayun, Akbar, Jahangir, Shah Jahan, Aurangzeb.'],['mughal','Sebutkan dua faktor internal kemunduran Mughal.','Perebutan takhta dan lemahnya pemerintahan pusat.'],['mughal','Sebutkan satu faktor eksternal kemunduran Mughal.','Pemberontakan daerah atau ekspansi kekuatan Eropa/Britania.'],['mughal','Sebutkan dua agama besar di India.','Hindu dan Islam; masyarakat India juga memiliki agama lain.']
+];
+const questions=[
+['usmani','Faktor perpindahan suku Kayi ke Anatolia berkaitan dengan…',['Perpindahan kelompok Turki dan perubahan kekuasaan di Asia Tengah','Ekspedisi bangsa Romawi','Perdagangan bangsa Portugis','Perang salib di India'],0,'Suku Kayi berpindah dari Turkistan menuju Anatolia; perubahan politik kawasan turut menjadi latarnya.'],
+['usmani','Tokoh yang membantu Sultan Alauddin I adalah…',['Osman I','Ertughrul','Al-Fatih','Mimar Sinan'],1,'Ertughrul disebut dalam kisi-kisi sebagai tokoh yang membantu Sultan Alauddin I.'],
+['usmani','Pendiri Daulah Usmani adalah…',['Murad I','Bayazid I','Osman I','Sulaiman I'],2,'Nama Usmani/Ottoman berasal dari Osman.'],
+['usmani','Peristiwa yang menjadi pencapaian utama Muhammad II Al-Fatih ialah…',['Penaklukan Konstantinopel','Pendirian Isfahan','Pertempuran Panipat I','Pembangunan Taj Mahal'],0,'Al-Fatih menaklukkan Konstantinopel pada 1453.'],
+['usmani','Salah satu dampak penaklukan Konstantinopel adalah…',['Berakhirnya seluruh kerajaan Islam','Meluasnya pengaruh politik dan peradaban Usmani','Berdirinya Daulah Mughal','Runtuhnya Daulah Syafawi'],1,'Penaklukan menjadikan Konstantinopel pusat penting kekuasaan Usmani.'],
+['usmani','Strategi Murad I yang ditekankan dalam kisi-kisi berkaitan dengan…',['Seni karpet','Penguatan kekuatan militer','Din-i Ilahi','Perdagangan India'],1,'Kisi-kisi menyoroti strategi Murad I dalam memperkuat militer.'],
+['usmani','Bayazid I berselisih dengan…',['Babur','Syah Abbas I','Timur Lenk','Akbar'],2,'Perselisihan Bayazid I dan Timur Lenk berujung pada Pertempuran Ankara.'],
+['usmani','Dampak kekalahan Bayazid I di Ankara adalah…',['Pemulihan langsung Mughal','Melemahnya dan terpecahnya Usmani sementara','Berdirinya Syafawi','Penaklukan Isfahan'],1,'Kekalahan 1402 memicu masa krisis dan perebutan kekuasaan.'],
+['usmani','Tokoh yang berperan memulihkan Usmani setelah perpecahan adalah…',['Muhammad I','Muhammad II','Sulaiman I','Murad I'],0,'Muhammad I menyatukan kembali kekuasaan Usmani.'],
+['usmani','Hubungan diplomatik Muhammad I dengan Byzantium dan Venesia bertujuan terutama untuk…',['Menjaga kepentingan dan stabilitas politik','Mendirikan Din-i Ilahi','Merebut India','Menyebarkan seni karpet'],0,'Kisi-kisi menekankan tujuan hubungan diplomatik tersebut.'],
+['usmani','Penguasa yang mendapat gelar The Magnificent adalah…',['Bayazid I','Murad II','Sulaiman Al-Qanuni','Osman I'],2,'Sulaiman I dikenal sebagai The Magnificent.'],
+['usmani','Istilah sekularisme merujuk pada paham…',['Penyatuan semua kerajaan','Pemisahan urusan agama dan negara','Perluasan wilayah','Penguatan tarekat'],1,'Ini adalah pengertian umum sekularisme yang diminta dalam kisi-kisi.'],
+['usmani','Arsitek yang terkenal merancang bangunan monumental Usmani adalah…',['Mimar Sinan','Bahauddin al-Amili','Babur','Daulat Khan'],0,'Mimar Sinan adalah arsitek besar pada masa Usmani.'],
+['usmani','Pembangunan istana dan lembaga pendidikan berdampak pada…',['Perkembangan ilmu dan pengetahuan','Hilangnya seluruh perdagangan','Berdirinya Mughal','Perang Panipat'],0,'Kisi-kisi mengaitkan pembangunan istana dengan perkembangan ilmu pengetahuan.'],
+['syafawi','Daulah Syafawi berawal dari…',['Kesultanan Delhi','Tarekat Safawiyah','Dinasti Lodi','Kerajaan Byzantium'],1,'Gerakan tarekat berkembang menjadi kekuatan politik.'],
+['syafawi','Tokoh pendiri Daulah Syafawi adalah…',['Syah Abbas I','Syah Ismail I','Babur','Akbar'],1,'Syah Ismail I mendirikan Daulah Syafawi pada 1501.'],
+['syafawi','Kelompok yang disebut mengalami ketegangan dengan Juneyd adalah…',['Kelompok-kelompok kerajaan/kelompok Turkoman dalam lingkungan politik kawasan','Pasukan Mughal di India','Pedagang Venesia','Bangsa Mongol di China'],0,'Kisi-kisi menyebut kelompok kerajaan yang mengalami ketegangan dengan Juneyd; konteksnya perkembangan kelompok Turkoman.'],
+['syafawi','Faktor keberhasilan Syah Ismail I memperluas wilayah adalah…',['Kemampuan menghimpun pendukung dan kekuatan politik-militer','Bantuan pasukan Inggris','Penaklukan Konstantinopel','Pendirian Taj Mahal'],0,'Ismail menyatukan kekuatan pendukung Safawiyah dan membangun kekuasaan di Persia.'],
+['syafawi','Penguasa yang membawa Syafawi ke masa kejayaan adalah…',['Syah Ismail I','Syah Abbas I','Babur','Aurangzeb'],1,'Abbas I dikenal sebagai penguasa besar masa kejayaan Syafawi.'],
+['syafawi','Kebijakan Abbas I yang mendorong kemajuan ialah…',['Pembenahan militer, pemerintahan, dan perdagangan','Menghapus seluruh kota','Memindahkan kerajaan ke India','Menghentikan pembangunan'],0,'Kebijakan reformasi memperkuat negara dan mendorong kemakmuran.'],
+['syafawi','Kota yang dijuluki “separuh dunia” adalah…',['Konstantinopel','Agra','Isfahan','Delhi'],2,'Isfahan terkenal dengan keindahan arsitektur dan tata kotanya.'],
+['syafawi','Warisan budaya yang kuat dari Syafawi adalah…',['Karpet Persia','Taj Mahal','Janissari','Fatehpur Sikri'],0,'Seni karpet Persia menjadi salah satu warisan terkenal.'],
+['syafawi','Konflik berkepanjangan yang melemahkan Syafawi terjadi dengan…',['Mughal','Turki Usmani','Venesia saja','Kesultanan Delhi'],1,'Persaingan Syafawi dan Usmani berlangsung lama.'],
+['syafawi','Salah satu dampak warisan Syafawi bagi Iran adalah…',['Memperkuat identitas keagamaan nasional','Mengubah India menjadi pusat kerajaan','Mendirikan Byzantium','Menghapus budaya Persia'],0,'Kisi-kisi menyoroti pengaruh Syafawi terhadap identitas keagamaan Iran.'],
+['syafawi','Motivasi politik Syafawi membantu Babur dapat dikaitkan dengan…',['Kepentingan politik dan hubungan antar kerajaan','Pembangunan Taj Mahal','Perebutan Konstantinopel','Pendirian Din-i Ilahi'],0,'Bantuan militer dapat dipahami dalam konteks kepentingan dan persaingan politik regional.'],
+['mughal','Pendiri Daulah Mughal adalah…',['Akbar','Babur','Humayun','Shah Jahan'],1,'Babur mendirikan kekuasaan Mughal di India.'],
+['mughal','Kemenangan Babur pada Panipat I terjadi pada tahun…',['1453','1501','1526','1605'],2,'Panipat I berlangsung pada 1526.'],
+['mughal','Lawan Babur dalam Pertempuran Panipat I adalah…',['Ibrahim Lodi','Timur Lenk','Syah Ismail I','Sulaiman I'],0,'Babur mengalahkan Ibrahim Lodi.'],
+['mughal','Perpecahan pihak Kesultanan Delhi membantu Babur karena…',['Membuka peluang politik dan dukungan bagi invasi Babur','Membuat Usmani runtuh','Mengakhiri kerajaan Syafawi','Mendirikan Isfahan'],0,'Konflik internal Lodi dan undangan dari pihak yang berselisih menjadi peluang bagi Babur.'],
+['mughal','Kebijakan Akbar yang membantu mempersatukan kelompok adalah…',['Merangkul beragam kelompok etnis dan agama','Menutup semua jalur perdagangan','Memindahkan ibu kota ke Isfahan','Menghapus pemerintahan daerah'],0,'Akbar memperkuat kerajaan melalui konsolidasi dan kebijakan inklusif.'],
+['mughal','Konsep yang diperkenalkan pada masa Akbar adalah…',['Sekularisme','Din-i Ilahi','Tarekat Safawiyah','Janissari'],1,'Din-i Ilahi dikaitkan dengan masa pemerintahan Akbar.'],
+['mughal','Penguasa Mughal yang membangun Taj Mahal adalah…',['Babur','Akbar','Shah Jahan','Aurangzeb'],2,'Taj Mahal dibangun pada masa Shah Jahan.'],
+['mughal','Fatehpur Sikri berkaitan erat dengan penguasa…',['Akbar','Babur','Jahangir','Aurangzeb'],0,'Fatehpur Sikri merupakan kompleks kota kerajaan yang dibangun pada masa Akbar.'],
+['mughal','Urutan penguasa Mughal yang benar adalah…',['Babur–Humayun–Akbar–Jahangir–Shah Jahan–Aurangzeb','Akbar–Babur–Jahangir–Humayun–Aurangzeb–Shah Jahan','Babur–Akbar–Humayun–Shah Jahan–Jahangir–Aurangzeb','Humayun–Babur–Akbar–Aurangzeb–Jahangir–Shah Jahan'],0,'Urutan enam penguasa utama: Babur, Humayun, Akbar, Jahangir, Shah Jahan, Aurangzeb.'],
+['mughal','Contoh faktor internal kemunduran Mughal adalah…',['Ekspansi Eropa','Perebutan takhta','Perdagangan internasional','Hubungan diplomatik'],1,'Perebutan takhta dan lemahnya pemerintahan pusat merupakan faktor internal.'],
+['mughal','Contoh faktor eksternal kemunduran Mughal adalah…',['Konflik keluarga kerajaan','Lemahnya penerus','Ekspansi kekuatan Eropa/Britania','Perebutan jabatan istana'],2,'Tekanan dan ekspansi kekuatan Eropa menjadi faktor eksternal.'],
+['mughal','Kondisi sosial keagamaan India ditandai oleh…',['Masyarakat yang hanya memiliki satu agama','Masyarakat majemuk dengan beragam agama','Tidak ada kehidupan keagamaan','Semua penduduk menganut Din-i Ilahi'],1,'India memiliki masyarakat dengan beragam tradisi dan agama.']
+,
+['syafawi','Tokoh ilmuwan yang dikaitkan dengan masa Syafawi adalah…',['Bahauddin al-Amili','Mimar Sinan','Ibrahim Lodi','Ertughrul'],0,'Bahauddin al-Amili merupakan salah satu ilmuwan yang sering dikaitkan dengan masa Syafawi.'],
+['syafawi','Salah satu alasan Isfahan menjadi kota penting pada masa Abbas I adalah…',['Menjadi pusat pemerintahan dan pembangunan kota yang megah','Menjadi ibu kota Mughal','Menjadi tempat berdirinya Byzantium','Menjadi pusat pasukan Janissari'],0,'Abbas I memajukan Isfahan sebagai ibu kota dan pusat kebudayaan Syafawi.'],
+['mughal','Bangunan peninggalan Mughal yang menjadi makam megah Mumtaz Mahal adalah…',['Fatehpur Sikri','Taj Mahal','Masjid Selimiye','Istana Topkapi'],1,'Taj Mahal dibangun pada masa Shah Jahan sebagai makam Mumtaz Mahal.']];
+let deck=[],ci=0,shown=false,quiz=[],qi=0,score=0,answered=false;
+const $=id=>document.getElementById(id);
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));document.querySelectorAll('.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
+function loadDeck(){let v=$('deck').value;deck=cards.filter(c=>v==='all'||c[0]===v);ci=0;showCard()}
+function showCard(){if(!deck.length)return;shown=false;$('flashFront').textContent=deck[ci][1];$('flashBack').textContent=deck[ci][2];$('flashBack').hidden=true;$('flashCount').textContent=`Kartu ${ci+1} dari ${deck.length} • ${deck[ci][0].toUpperCase()}`;$('flashProgress').style.width=((ci+1)/deck.length*100)+'%'}
+function flip(){shown=!shown;$('flashBack').hidden=!shown}
+$('deck').onchange=loadDeck;$('flashCard').onclick=flip;$('flashCard').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();flip()}};$('nextCard').onclick=()=>{ci=(ci+1)%deck.length;showCard()};$('prevCard').onclick=()=>{ci=(ci-1+deck.length)%deck.length;showCard()};loadDeck();
+function shuffle(a){let b=[...a];for(let i=b.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function start(){quiz=window.shuffleNext?shuffle(questions):[...questions];qi=0;score=0;renderQ()}
+$('startQuiz').onclick=()=>{window.shuffleNext=false;start()};$('shuffleQuiz').onclick=()=>{window.shuffleNext=true;start()};
+function renderQ(){answered=false;if(qi>=quiz.length){$('quizArea').innerHTML=`<h3>Latihan selesai!</h3><p>Skor kamu: <b>${score} dari ${quiz.length}</b> (${Math.round(score/quiz.length*100)}%).</p><p>${score>=34?'Mantap! Tinggal ulangi bagian yang masih ragu.':score>=25?'Sudah lumayan. Baca lagi pembahasan yang keliru.':'Yuk ulangi materi dan coba lagi. Fokus pada hubungan tokoh dan peristiwa.'}</p><button class="primary" onclick="start()">Coba lagi</button>`;$('quizProgress').style.width='100%';return}
+let q=quiz[qi];$('quizProgress').style.width=(qi/quiz.length*100)+'%';$('quizArea').innerHTML=`<div class="qmeta">SOAL ${qi+1} / ${quiz.length} • ${q[0].toUpperCase()} • Benar: ${score}</div><div class="question">${q[1]}</div><div id="opts"></div><div id="fb"></div><div class="row" style="justify-content:flex-end"><button class="primary" id="nextQ" disabled>${qi===quiz.length-1?'Lihat hasil':'Soal berikutnya →'}</button></div>`;
+q[2].forEach((op,i)=>{let b=document.createElement('button');b.className='option';b.textContent=String.fromCharCode(65+i)+'. '+op;b.onclick=()=>answer(i);$('opts').appendChild(b)});$('nextQ').onclick=()=>{qi++;renderQ()}}
+function answer(i){if(answered)return;answered=true;let q=quiz[qi],ok=i===q[3];if(ok)score++;document.querySelectorAll('.option').forEach((b,j)=>{if(j===q[3])b.classList.add('correct');if(j===i&&!ok)b.classList.add('wrong')});$('fb').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Benar!':'Belum tepat.'}</b> ${q[4]}</div>`;$('nextQ').disabled=false;$('quizProgress').style.width=((qi+1)/quiz.length*100)+'%'}
+</script>
+</body></html>
