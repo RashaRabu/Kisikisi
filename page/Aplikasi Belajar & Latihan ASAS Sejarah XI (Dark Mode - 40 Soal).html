@@ -1,0 +1,1465 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SejarahXI - Master ASAS Semester Ganjil</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'sans-serif'],
+                    },
+                    colors: {
+                        amber: {
+                            50: '#fffbeb',
+                            100: '#fef3c7',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                            700: '#b45309',
+                            800: '#92400e',
+                            900: '#78350f',
+                        },
+                        stone: {
+                            850: '#1c1917',
+                            925: '#12100e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Custom styles untuk efek flip flashcard 3D */
+        .perspective-1000 {
+            perspective: 1000px;
+        }
+        .transform-style-3d {
+            transform-style: preserve-3d;
+        }
+        .backface-hidden {
+            backface-visibility: hidden;
+        }
+        .rotate-y-180 {
+            transform: rotateY(180deg);
+        }
+        /* Custom scrollbar Dark Mode */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #09090b;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #27272a;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #3f3f46;
+        }
+    </style>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans antialiased selection:bg-amber-500/30 selection:text-amber-300">
+
+    <!-- Navbar -->
+    <nav class="sticky top-0 z-50 bg-zinc-900/90 backdrop-blur-md border-b border-zinc-800 shadow-md">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2.5">
+                    <div class="bg-amber-500 text-zinc-950 p-2 rounded-xl shadow-sm">
+                        <i data-lucide="scroll-text" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <span class="font-display font-extrabold text-lg tracking-tight text-white">Sejarah<span class="text-amber-400">XI</span></span>
+                        <span class="hidden sm:inline-block text-xs font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30 px-2 py-0.5 rounded-full ml-2">ASAS Ganjil</span>
+                    </div>
+                </div>
+                
+                <!-- Navigation Tabs -->
+                <div class="flex space-x-1 sm:space-x-2 bg-zinc-950 p-1 rounded-xl border border-zinc-800">
+                    <button onclick="switchTab('materi')" id="tab-materi" class="nav-btn active flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold transition-all bg-zinc-800 text-amber-400 shadow-sm">
+                        <i data-lucide="book-open" class="w-4 h-4"></i>
+                        <span>Peta Materi</span>
+                    </button>
+                    <button onclick="switchTab('flashcard')" id="tab-flashcard" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-zinc-100 transition-all">
+                        <i data-lucide="layers" class="w-4 h-4"></i>
+                        <span>Flashcards</span>
+                    </button>
+                    <button onclick="switchTab('kuis')" id="tab-kuis" class="nav-btn flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs sm:text-sm font-semibold text-zinc-400 hover:text-zinc-100 transition-all">
+                        <i data-lucide="check-circle-2" class="w-4 h-4"></i>
+                        <span>Latihan (40 Soal)</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Container -->
+    <main class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
+
+        <!-- Hero / Progress Banner -->
+        <div class="bg-gradient-to-br from-zinc-900 via-zinc-900 to-amber-950/60 border border-zinc-800 rounded-2xl p-6 sm:p-8 text-white mb-8 shadow-xl relative overflow-hidden">
+            <div class="relative z-10 max-w-2xl">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs font-semibold mb-3">
+                    <i data-lucide="moon" class="w-3.5 h-3.5"></i>
+                    <span>Mode Gelap Nyaman • Bank 40 Soal ASAS</span>
+                </div>
+                <h1 class="font-display text-2xl sm:text-3xl font-extrabold tracking-tight mb-2 text-white">
+                    Taklukkan ASAS Sejarah Kelas XI!
+                </h1>
+                <p class="text-zinc-300 text-sm sm:text-base leading-relaxed mb-5">
+                    Materi diringkas langsung dari 12 indikator kisi-kisi ASAS. Dilengkapi <strong class="text-amber-300">Jembatan Keledai (Mnemonik)</strong>, <strong class="text-amber-300">Flashcards Hafalan</strong>, dan <strong class="text-amber-300">40 Simulasi Soal HOTS</strong>.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <button onclick="switchTab('materi')" class="bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-md">
+                        <i data-lucide="zap" class="w-4 h-4"></i> Mulai Baca Ringkasan
+                    </button>
+                    <button onclick="switchTab('kuis')" class="bg-zinc-800 hover:bg-zinc-700 text-white border border-zinc-700 font-semibold text-sm px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+                        <i data-lucide="play" class="w-4 h-4 text-amber-400"></i> Kerjakan 40 Soal
+                    </button>
+                </div>
+            </div>
+            <!-- Decorative Icon -->
+            <i data-lucide="compass" class="w-48 h-48 text-amber-500/5 absolute -right-6 -bottom-8 pointer-events-none"></i>
+        </div>
+
+        <!-- ==================== SECTION 1: PETA MATERI & MNEMONIK ==================== -->
+        <section id="section-materi" class="space-y-6">
+            
+            <!-- Filter Bab -->
+            <div class="flex flex-wrap items-center justify-between gap-4 bg-zinc-900 p-4 rounded-2xl border border-zinc-800 shadow-sm">
+                <div class="flex items-center gap-2">
+                    <span class="text-sm font-bold text-zinc-300">Filter Bab:</span>
+                    <div class="flex flex-wrap gap-1.5">
+                        <button onclick="filterMateri('all', this)" class="filter-bab-btn active px-3 py-1 rounded-lg text-xs font-semibold bg-amber-500 text-zinc-950 transition">Semua Bab (3)</button>
+                        <button onclick="filterMateri('bab1', this)" class="filter-bab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">I. Kolonialisme</button>
+                        <button onclick="filterMateri('bab2', this)" class="filter-bab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">II. Perlawanan</button>
+                        <button onclick="filterMateri('bab3', this)" class="filter-bab-btn px-3 py-1 rounded-lg text-xs font-semibold bg-zinc-800 text-zinc-300 hover:bg-zinc-700 transition">III. Pergerakan Nasional</button>
+                    </div>
+                </div>
+                <div class="text-xs text-zinc-400 flex items-center gap-1.5">
+                    <i data-lucide="lightbulb" class="w-4 h-4 text-amber-400"></i>
+                    <span>Hafalkan kata kunci di kotak berwarna!</span>
+                </div>
+            </div>
+
+            <!-- BAB 1 -->
+            <div class="bab-container space-y-4" data-bab="bab1">
+                <div class="flex items-center gap-3 pt-2">
+                    <span class="bg-amber-500 text-zinc-950 font-display font-extrabold text-sm px-3 py-1 rounded-lg shadow-sm">BAB I</span>
+                    <h2 class="font-display font-bold text-xl text-white">Kolonialisme & Imperialisme Bangsa Barat</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Indikator 1.1 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-amber-500/50 transition-all">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-md">Indikator 1.1 • Latar Belakang</span>
+                            <i data-lucide="compass" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-2">Faktor Pendorong & Semboyan 3G</h3>
+                        <p class="text-xs text-zinc-400 mb-3">Pemicu utama: <strong class="text-zinc-200">Jatuhnya Konstantinopel (1453)</strong> ke Turki Usmani memutus jalur rempah Eropa-Asia.</p>
+                        
+                        <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-3 mb-3">
+                            <div class="text-xs font-bold text-amber-300 flex items-center gap-1.5 mb-1.5">
+                                <i data-lucide="brain" class="w-3.5 h-3.5 text-amber-400"></i> Trik Hafal Cepat (3G):
+                            </div>
+                            <ul class="text-xs text-zinc-300 space-y-1">
+                                <li>🟡 <strong class="text-white">Gold (Emas/Kekayaan):</strong> Memburu rempah-rempah (emas hijau) & logam mulia (Merkantilisme).</li>
+                                <li>✝️ <strong class="text-white">Gospel (Injil/Agama):</strong> Menyebarkan agama Nasrani (misi suci Katolik/Protestan).</li>
+                                <li>👑 <strong class="text-white">Glory (Kejayaan):</strong> Kebanggaan negara jika punya banyak tanah jajahan.</li>
+                            </ul>
+                        </div>
+                        <div class="text-xs text-zinc-300 bg-zinc-950 p-2.5 rounded-lg border border-zinc-800">
+                            <strong class="text-amber-400">Faktor Pendukung:</strong> Penemuan kompas, teknik pembuatan kapal (karavel), & teori Heliosentris Copernicus (bumi bulat).
+                        </div>
+                    </div>
+
+                    <!-- Indikator 1.2 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-amber-500/50 transition-all">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-md">Indikator 1.2 • Kongsi Dagang VOC</span>
+                            <i data-lucide="ship" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-2">VOC vs Pedagang Swasta & Hak Oktroi</h3>
+                        <p class="text-xs text-zinc-400 mb-3">VOC (1602) dibentuk untuk menghindari persaingan antarpedagang Belanda sendiri & melawan kongsi lain (EIC Inggris).</p>
+                        
+                        <div class="bg-sky-500/10 border border-sky-500/20 rounded-xl p-3 mb-3">
+                            <div class="text-xs font-bold text-sky-300 flex items-center gap-1.5 mb-1">
+                                <i data-lucide="key" class="w-3.5 h-3.5 text-sky-400"></i> Bedanya dengan Pedagang Biasa:
+                            </div>
+                            <p class="text-xs text-zinc-300 leading-relaxed">
+                                Pedagang swasta cuma jual-beli biasa. VOC diberi <strong class="text-white">Hak Oktroi</strong> (Hak Istimewa) sehingga VOC bertindak <strong class="text-white">layaknya sebuah negara</strong> di dalam negara!
+                            </p>
+                        </div>
+                        <div class="text-xs text-zinc-300 space-y-1">
+                            <strong class="text-zinc-200">Isi Hak Oktroi (Ingat: M-T-U-P):</strong>
+                            <div class="grid grid-cols-2 gap-1.5 pt-1">
+                                <span class="bg-zinc-950 border border-zinc-800 px-2 py-1 rounded"><strong class="text-amber-400">M</strong>onopoli dagang</span>
+                                <span class="bg-zinc-950 border border-zinc-800 px-2 py-1 rounded"><strong class="text-amber-400">T</strong>entara & perang sendiri</span>
+                                <span class="bg-zinc-950 border border-zinc-800 px-2 py-1 rounded"><strong class="text-amber-400">U</strong>ang dicetak sendiri</span>
+                                <span class="bg-zinc-950 border border-zinc-800 px-2 py-1 rounded"><strong class="text-amber-400">P</strong>erjanjian dgn raja lokal</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 1.3 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-amber-500/50 transition-all">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-md">Indikator 1.3 • Kebijakan Gubernur Jenderal</span>
+                            <i data-lucide="landmark" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-2">Daendels (Prancis) vs Raffles (Inggris)</h3>
+                        
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                                <div class="font-bold text-rose-300 mb-1">1. Herman Willem Daendels (1808–1811) - "Si Tuan Besar Guntur"</div>
+                                <p class="text-zinc-300 mb-1"><strong class="text-white">Tugas Utama:</strong> Mempertahankan Pulau Jawa dari serangan Inggris.</p>
+                                <p class="text-zinc-300"><strong class="text-white">Kebijakan Ikonik:</strong> Membangun <strong class="text-amber-300">Jalan Raya Pos (Anyer–Panarukan 1.000 km)</strong> dengan kerja rodi, membangun pangkalan armada di Ujung Kulon, dan membagi Jawa jadi 9 prefektur.</p>
+                            </div>
+                            <div class="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                                <div class="font-bold text-emerald-300 mb-1">2. Thomas Stamford Raffles (1811–1816) - Liberal</div>
+                                <p class="text-zinc-300 mb-1"><strong class="text-white">Kebijakan Ikonik:</strong> <strong class="text-amber-300">Sistem Sewa Tanah (Landrent)</strong>. Rakyat dianggap penyewa tanah milik pemerintah Inggris dan wajib bayar pajak berupa uang.</p>
+                                <p class="text-zinc-300"><strong class="text-white">Warisan Lain:</strong> Menulis buku <em>History of Java</em>, merintis Kebun Raya Bogor, menemukan bunga <em>Rafflesia arnoldii</em>.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 1.4 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-amber-500/50 transition-all">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-md">Indikator 1.4 • Tanam Paksa (1830)</span>
+                            <i data-lucide="sprout" class="w-5 h-5 text-amber-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-2">Cultuurstelsel (Johannes van den Bosch)</h3>
+                        <p class="text-xs text-zinc-400 mb-3">Latar belakang: Kas Belanda kosong akibat Perang Diponegoro (1825-1830) dan Perang Kemerdekaan Belgia.</p>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+                            <div class="bg-emerald-500/10 border border-emerald-500/20 p-3 rounded-xl">
+                                <div class="font-bold text-emerald-300 mb-1">Bagi Belanda (Untung Besar):</div>
+                                <ul class="list-disc list-inside text-zinc-300 space-y-1">
+                                    <li>Kas negara surplus (<em>Batig Slot</em>).</li>
+                                    <li>Utang VOC lunas.</li>
+                                    <li>Amsterdam jadi pusat perdagangan kopi/gula dunia.</li>
+                                </ul>
+                            </div>
+                            <div class="bg-rose-500/10 border border-rose-500/20 p-3 rounded-xl">
+                                <div class="font-bold text-rose-300 mb-1">Bagi Indonesia (Sengsara & Hikmah):</div>
+                                <ul class="list-disc list-inside text-zinc-300 space-y-1">
+                                    <li>Kelaparan & kematian (Cirebon, Demak, Grobogan).</li>
+                                    <li>Sawah terbengkalai karena fokus tanaman ekspor.</li>
+                                    <li><strong class="text-amber-300">Positif:</strong> Rakyat mengenal jenis tanaman ekspor baru (kopi, teh, nila, tebu).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAB 2 -->
+            <div class="bab-container space-y-4 pt-4" data-bab="bab2">
+                <div class="flex items-center gap-3">
+                    <span class="bg-rose-600 text-white font-display font-extrabold text-sm px-3 py-1 rounded-lg shadow-sm">BAB II</span>
+                    <h2 class="font-display font-bold text-xl text-white">Perlawanan Bangsa Indonesia (Sebelum Abad ke-20)</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Indikator 2.1 & 2.3 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-rose-500/50 transition-all md:col-span-2">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2.5 py-1 rounded-md">Indikator 2.1 & 2.3 • Peta Perang Besar & Tokoh</span>
+                            <i data-lucide="swords" class="w-5 h-5 text-rose-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-3">4 Perang Besar & Tokoh Pahlawannya (Hafalkan Pemicu Utamanya!)</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between">
+                                <div>
+                                    <div class="font-bold text-white text-sm mb-1">1. Perang Padri (1821–1837)</div>
+                                    <div class="text-rose-400 font-semibold mb-2">Tokoh: Tuanku Imam Bonjol</div>
+                                    <p class="text-zinc-400 leading-relaxed"><strong class="text-zinc-200">Sebab:</strong> Awalnya konflik internal Kaum Padri (ulama) vs Kaum Adat di Minangkabau. Belanda ikut campur bantu Kaum Adat, akhirnya keduanya bersatu melawan Belanda.</p>
+                                </div>
+                                <div class="mt-2 pt-2 border-t border-zinc-800 text-[11px] font-medium text-amber-400">Kunci: Adat vs Ulama -> Bersatu</div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between">
+                                <div>
+                                    <div class="font-bold text-white text-sm mb-1">2. Perang Diponegoro (1825–1830)</div>
+                                    <div class="text-rose-400 font-semibold mb-2">Tokoh: Pangeran Diponegoro</div>
+                                    <p class="text-zinc-400 leading-relaxed"><strong class="text-zinc-200">Sebab Khusus:</strong> Belanda memasang <strong class="text-zinc-200">patok jalan</strong> melintasi tanah makam leluhur Pangeran Diponegoro di Tegalrejo tanpa izin.</p>
+                                </div>
+                                <div class="mt-2 pt-2 border-t border-zinc-800 text-[11px] font-medium text-amber-400">Kunci: Patok Makam & Benteng Stelsel</div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between">
+                                <div>
+                                    <div class="font-bold text-white text-sm mb-1">3. Perang Aceh (1873–1904)</div>
+                                    <div class="text-rose-400 font-semibold mb-2">Tokoh: Teuku Umar, Cut Nyak Dien</div>
+                                    <p class="text-zinc-400 leading-relaxed"><strong class="text-zinc-200">Sebab:</strong> Traktat Sumatera (1871) memberi kebebasan Belanda menguasai Aceh. Belanda mengirim <strong class="text-zinc-200">Snouck Hurgronje</strong> untuk meneliti budaya Aceh.</p>
+                                </div>
+                                <div class="mt-2 pt-2 border-t border-zinc-800 text-[11px] font-medium text-amber-400">Kunci: Adu domba Uleebalang & Ulama</div>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-zinc-950 border border-zinc-800 flex flex-col justify-between">
+                                <div>
+                                    <div class="font-bold text-white text-sm mb-1">4. Maluku & Makassar</div>
+                                    <div class="text-rose-400 font-semibold mb-2">Pattimura & Sultan Hasanuddin</div>
+                                    <p class="text-zinc-400 leading-relaxed"><strong class="text-zinc-200">Pattimura (1817):</strong> Menolak monopoli Belanda di Maluku (Benteng Duurstede).<br><strong class="text-zinc-200">Hasanuddin:</strong> <em>Ayam Jantan dari Timur</em>, melawan monopoli VOC di Gowa.</p>
+                                </div>
+                                <div class="mt-2 pt-2 border-t border-zinc-800 text-[11px] font-medium text-amber-400">Kunci: Perjanjian Bongaya (Makassar)</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 2.2 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-rose-500/50 transition-all md:col-span-2">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-rose-400 bg-rose-500/10 border border-rose-500/20 px-2.5 py-1 rounded-md">Indikator 2.2 • Evaluasi Strategi Perlawanan</span>
+                            <i data-lucide="shield-alert" class="w-5 h-5 text-rose-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-2">Mengapa Perlawanan Sebelum Abad ke-20 Selalu Gagal?</h3>
+                        
+                        <div class="bg-amber-500/10 border border-amber-500/20 rounded-xl p-4">
+                            <div class="text-xs font-bold text-amber-300 mb-2.5 flex items-center gap-1.5">
+                                <i data-lucide="brain" class="w-4 h-4 text-amber-400"></i> Jembatan Keledai: Ingat Singkatan "L - K - S - D"
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                                <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 text-zinc-300">
+                                    <span class="font-extrabold text-amber-400 text-sm">L</span><strong class="text-white">okal (Kedaerahan):</strong> Berjuang sendiri-sendiri di daerah masing-masing, belum ada rasa persatuan Indonesia.
+                                </div>
+                                <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 text-zinc-300">
+                                    <span class="font-extrabold text-amber-400 text-sm">K</span><strong class="text-white">harisma Pemimpin:</strong> Sangat bergantung pada pemimpin (raja/ulama). Jika pemimpin tertangkap, perlawanan langsung padam.
+                                </div>
+                                <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 text-zinc-300">
+                                    <span class="font-extrabold text-amber-400 text-sm">S</span><strong class="text-white">enjata Tradisional:</strong> Bambu runcing, keris, dan tombak kalah jauh dibanding meriam dan senapan modern Belanda.
+                                </div>
+                                <div class="bg-zinc-950 p-3 rounded-lg border border-zinc-800 text-zinc-300">
+                                    <span class="font-extrabold text-amber-400 text-sm">D</span><strong class="text-white">ivide et Impera:</strong> Mudah diadu domba oleh Belanda (misal: konflik internal istana atau kaum adat vs ulama).
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BAB 3 -->
+            <div class="bab-container space-y-4 pt-4" data-bab="bab3">
+                <div class="flex items-center gap-3">
+                    <span class="bg-indigo-600 text-white font-display font-extrabold text-sm px-3 py-1 rounded-lg shadow-sm">BAB III</span>
+                    <h2 class="font-display font-bold text-xl text-white">Munculnya Pergerakan Nasional Indonesia</h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Indikator 3.1 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-indigo-500/50 transition-all">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-md">Indikator 3.1 • Politik Etis</span>
+                            <i data-lucide="graduation-cap" class="w-5 h-5 text-indigo-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-2">Politik Etis (Trias Van Deventer)</h3>
+                        <p class="text-xs text-zinc-400 mb-3">Gagasan <strong class="text-zinc-200">Conrad Theodore van Deventer</strong> ("Utang Budi" Belanda kepada rakyat pribumi karena keuntungan Tanam Paksa).</p>
+                        
+                        <div class="bg-indigo-500/10 border border-indigo-500/20 rounded-xl p-3 mb-3 text-xs">
+                            <div class="font-bold text-indigo-300 mb-1">Isi Trias Politika Etis:</div>
+                            <ul class="space-y-1 text-zinc-300">
+                                <li>1. <strong class="text-white">Irigasi</strong> (Pengairan sawah -> disalahgunakan untuk perkebunan Belanda).</li>
+                                <li>2. <strong class="text-white">Emigrasi</strong> (Transmigrasi -> disalahgunakan kirim kuli kontrak ke Sumatera).</li>
+                                <li>3. <strong class="text-white">Edukasi</strong> (Pendidikan -> <strong class="text-amber-300">Bumerang bagi Belanda!</strong>).</li>
+                            </ul>
+                        </div>
+                        <div class="text-xs text-zinc-300 bg-zinc-950 p-2.5 rounded-lg border border-zinc-800">
+                            <strong class="text-indigo-400">Dampak Paling Penting:</strong> Program <em>Edukasi</em> melahirkan <strong class="text-white">Golongan Terpelajar (Elit Baru)</strong> yang sadar akan nasib bangsanya dan mengubah cara berjuang dari senjata menjadi <strong class="text-white">organisasi modern</strong>.
+                        </div>
+                    </div>
+
+                    <!-- Indikator 3.2 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-indigo-500/50 transition-all">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-md">Indikator 3.2 • Faktor Lahirnya Nasionalisme</span>
+                            <i data-lucide="globe-2" class="w-5 h-5 text-indigo-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-2">Faktor Internal vs Faktor Eksternal</h3>
+                        
+                        <div class="space-y-2.5 text-xs">
+                            <div class="p-3 rounded-xl bg-zinc-950 border border-zinc-800">
+                                <div class="font-bold text-zinc-200 mb-1">🏠 Faktor Internal (Dari Dalam Negeri):</div>
+                                <ul class="list-disc list-inside text-zinc-400 space-y-1">
+                                    <li>Penderitaan rakyat akibat penjajahan berkepanjangan.</li>
+                                    <li>Kenangan kejayaan masa lampau (Sriwijaya & Majapahit).</li>
+                                    <li>Munculnya kaum terpelajar hasil Politik Etis.</li>
+                                    <li>Perkembangan pers/media massa berbahasa Melayu.</li>
+                                </ul>
+                            </div>
+                            <div class="p-3 rounded-xl bg-indigo-500/10 border border-indigo-500/20">
+                                <div class="font-bold text-indigo-300 mb-1">🌍 Faktor Eksternal (Dari Luar Negeri):</div>
+                                <ul class="list-disc list-inside text-zinc-300 space-y-1">
+                                    <li><strong class="text-white">Kemenangan Jepang atas Rusia (1905):</strong> Membuktikan bangsa Asia bisa mengalahkan bangsa Eropa (runtuhnya mitos superioritas kulit putih).</li>
+                                    <li>Kebangkitan nasionalisme Asia (India - Mahatma Gandhi, Filipina - Jose Rizal, Tiongkok - Sun Yat Sen).</li>
+                                    <li>Masuknya paham baru (Nasionalisme, Demokrasi, Liberalisme).</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 3.3 & 3.4 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-indigo-500/50 transition-all md:col-span-2">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-md">Indikator 3.3 & 3.4 • Organisasi Pergerakan Nasional</span>
+                            <i data-lucide="users" class="w-5 h-5 text-indigo-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-3">4 Organisasi Kunci & Orientasi Perjuangannya</h3>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+                            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                                <span class="inline-block px-2 py-0.5 bg-emerald-500/20 text-emerald-300 font-bold rounded text-[10px] mb-1.5">MODERAT / KOOPERATIF</span>
+                                <div class="font-bold text-white text-sm mb-1">1. Budi Utomo (1908)</div>
+                                <p class="text-zinc-300 mb-2"><strong class="text-white">Tokoh:</strong> Dr. Sutomo & Dr. Wahidin Sudirohusodo.</p>
+                                <p class="text-zinc-400">Organisasi modern pertama (Hari Kebangkitan Nasional: 20 Mei). Fokus pendidikan & budaya Jawa-Madura.</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/20">
+                                <span class="inline-block px-2 py-0.5 bg-emerald-500/20 text-emerald-300 font-bold rounded text-[10px] mb-1.5">EKONOMI & AGAMA</span>
+                                <div class="font-bold text-white text-sm mb-1">2. Sarekat Islam (1911/1912)</div>
+                                <p class="text-zinc-300 mb-2"><strong class="text-white">Tokoh:</strong> H. Samanhudi & H.O.S. Tjokroaminoto.</p>
+                                <p class="text-zinc-400">Awalnya Sarekat Dagang Islam (SDI) untuk melindungi pedagang batik pribumi dari monopoli pedagang Tionghoa. Keanggotaannya terbuka & massal.</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                                <span class="inline-block px-2 py-0.5 bg-rose-500/20 text-rose-300 font-bold rounded text-[10px] mb-1.5">RADIKAL / NON-KOOPERATIF</span>
+                                <div class="font-bold text-white text-sm mb-1">3. Indische Partij (1912)</div>
+                                <p class="text-zinc-300 mb-2"><strong class="text-white">Tokoh:</strong> Tiga Serangkai (Douwes Dekker, Cipto Mangunkusumo, Suwardi Suryaningrat).</p>
+                                <p class="text-zinc-400"><strong class="text-zinc-200">Partai politik pertama</strong> yang terang-terangan menuntut <em>Indonesia Merdeka</em> dan menanamkan nasionalisme Hindia (semua golongan).</p>
+                            </div>
+
+                            <div class="p-3.5 rounded-xl bg-rose-500/10 border border-rose-500/20">
+                                <span class="inline-block px-2 py-0.5 bg-rose-500/20 text-rose-300 font-bold rounded text-[10px] mb-1.5">RADIKAL / NON-KOOPERATIF</span>
+                                <div class="font-bold text-white text-sm mb-1">4. Perhimpunan Indonesia</div>
+                                <p class="text-zinc-300 mb-2"><strong class="text-white">Tokoh:</strong> Mohammad Hatta, Ali Sastroamidjojo (di Belanda).</p>
+                                <p class="text-zinc-400">Mengubah nama <em>Indische Vereeniging</em> menjadi PI (1925). Pertama kali mempopulerkan istilah <strong class="text-amber-300">"Indonesia"</strong> di kancah internasional & asas <em>self-help</em> (mandiri).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Indikator 3.5 -->
+                    <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-5 shadow-sm hover:border-indigo-500/50 transition-all md:col-span-2">
+                        <div class="flex items-start justify-between gap-2 mb-3">
+                            <span class="text-xs font-bold uppercase tracking-wider text-indigo-400 bg-indigo-500/10 border border-indigo-500/20 px-2.5 py-1 rounded-md">Indikator 3.5 • Tonggak Integrasi Nasional</span>
+                            <i data-lucide="flag" class="w-5 h-5 text-indigo-400 shrink-0"></i>
+                        </div>
+                        <h3 class="font-display font-bold text-base text-white mb-2">Makna Penting Sumpah Pemuda (28 Oktober 1928)</h3>
+                        <p class="text-xs text-zinc-400 leading-relaxed mb-3">
+                            Hasil dari <strong class="text-zinc-200">Kongres Pemuda II</strong> (Ketua: Sugondo Djojopuspito, Sekretaris: Muhammad Yamin). Pertama kali dikumandangkan lagu <em>Indonesia Raya</em> ciptaan W.R. Supratman.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                            <div class="bg-indigo-500/10 p-3 rounded-xl border border-indigo-500/20 text-zinc-300">
+                                <strong class="text-indigo-300 block mb-1">1. Menghapus Sifat Kedaerahan</strong>
+                                Organisasi pemuda (Jong Java, Jong Sumatranen Bond, dll) melebur menjadi satu identitas kebangsaan: <strong class="text-white">Indonesia</strong>.
+                            </div>
+                            <div class="bg-indigo-500/10 p-3 rounded-xl border border-indigo-500/20 text-zinc-300">
+                                <strong class="text-indigo-300 block mb-1">2. Bahasa Pemersatu</strong>
+                                Menetapkan Bahasa Indonesia sebagai bahasa persatuan untuk menjembatani komunikasi antar-suku di Nusantara.
+                            </div>
+                            <div class="bg-indigo-500/10 p-3 rounded-xl border border-indigo-500/20 text-zinc-300">
+                                <strong class="text-indigo-300 block mb-1">3. Tonggak Integrasi Nasional</strong>
+                                Menjadi fondasi utama persatuan dan kesatuan bangsa menuju Proklamasi Kemerdekaan 1945.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 2: FLASHCARDS HAFALAN KILAT ==================== -->
+        <section id="section-flashcard" class="hidden space-y-6">
+            <div class="bg-zinc-900 p-6 rounded-2xl border border-zinc-800 shadow-lg text-center max-w-2xl mx-auto">
+                <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs font-bold mb-2">
+                    <i data-lucide="repeat" class="w-3.5 h-3.5"></i>
+                    <span>Active Recall Training</span>
+                </div>
+                <h2 class="font-display font-bold text-xl text-white mb-1">Kartu Hafalan Cepat (Flashcards)</h2>
+                <p class="text-xs sm:text-sm text-zinc-400 mb-6">Tebak jawabannya dulu di dalam hati, lalu <strong class="text-zinc-200">klik kartu</strong> untuk membalik dan mengecek kebenarannya!</p>
+
+                <!-- Progress & Counter -->
+                <div class="flex items-center justify-between text-xs font-semibold text-zinc-400 mb-3 px-1">
+                    <span id="fc-category" class="text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-md">Bab I: Kolonialisme</span>
+                    <span id="fc-counter">Kartu 1 dari 12</span>
+                </div>
+
+                <!-- 3D Flip Card Container -->
+                <div class="perspective-1000 w-full h-64 sm:h-72 cursor-pointer select-none mb-6" onclick="flipCard()">
+                    <div id="flashcard-inner" class="relative w-full h-full transition-transform duration-500 transform-style-3d">
+                        
+                        <!-- Front Side -->
+                        <div class="absolute inset-0 w-full h-full backface-hidden bg-gradient-to-br from-zinc-800 to-zinc-950 text-white rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center shadow-xl border border-zinc-700">
+                            <span class="text-xs uppercase tracking-widest text-amber-400 font-bold mb-3">PERTANYAAN / KATA KUNCI</span>
+                            <p id="fc-question" class="font-display font-bold text-lg sm:text-2xl text-center leading-snug">
+                                Apa kepanjangan dan arti dari semboyan 3G bangsa Barat?
+                            </p>
+                            <span class="mt-6 text-xs text-zinc-400 flex items-center gap-1">
+                                <i data-lucide="pointer" class="w-3.5 h-3.5"></i> Klik kartu untuk lihat jawaban
+                            </span>
+                        </div>
+
+                        <!-- Back Side -->
+                        <div class="absolute inset-0 w-full h-full backface-hidden rotate-y-180 bg-gradient-to-br from-amber-500 to-amber-600 text-zinc-950 rounded-2xl p-6 sm:p-8 flex flex-col items-center justify-center shadow-xl">
+                            <span class="text-xs uppercase tracking-widest text-amber-950 font-extrabold mb-3">JAWABAN & KUNCI INGAT</span>
+                            <p id="fc-answer" class="font-bold text-sm sm:text-lg text-center leading-relaxed">
+                                Gold (Kekayaan/Rempah), Gospel (Penyebaran Agama Nasrani), dan Glory (Kejayaan/Kekuasaan tanah jajahan).
+                            </p>
+                            <span class="mt-6 text-xs text-amber-950/80 font-semibold flex items-center gap-1">
+                                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Klik lagi untuk kembali
+                            </span>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Controls -->
+                <div class="flex items-center justify-center gap-3">
+                    <button onclick="prevCard()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 font-semibold text-sm transition border border-zinc-700">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Sebelumnya
+                    </button>
+                    <button onclick="shuffleCards()" class="p-2.5 rounded-xl bg-amber-500/15 hover:bg-amber-500/25 text-amber-400 border border-amber-500/30 transition" title="Acak Kartu">
+                        <i data-lucide="shuffle" class="w-4 h-4"></i>
+                    </button>
+                    <button onclick="nextCard()" class="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition">
+                        Selanjutnya <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== SECTION 3: LATIHAN SOAL ASAS (40 SOAL) ==================== -->
+        <section id="section-kuis" class="hidden max-w-3xl mx-auto space-y-4">
+            
+            <!-- Navigasi Cepat Nomor Soal (1-40) -->
+            <div class="bg-zinc-900 rounded-2xl border border-zinc-800 p-4 shadow-sm">
+                <div class="flex items-center justify-between mb-2.5">
+                    <span class="text-xs font-bold text-zinc-400 uppercase tracking-wider">Navigasi 40 Soal</span>
+                    <button onclick="shuffleQuizQuestions()" class="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1">
+                        <i data-lucide="shuffle" class="w-3.5 h-3.5"></i> Acak Urutan Soal
+                    </button>
+                </div>
+                <div id="quiz-number-grid" class="grid grid-cols-10 sm:grid-cols-20 gap-1.5">
+                    <!-- Number buttons injected via JS -->
+                </div>
+            </div>
+
+            <!-- Quiz Container -->
+            <div id="quiz-box" class="bg-zinc-900 rounded-2xl border border-zinc-800 p-6 sm:p-8 shadow-lg">
+                <!-- Header Progress -->
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-4 mb-6 border-b border-zinc-800">
+                    <div>
+                        <span id="quiz-indicator-tag" class="text-xs font-bold text-amber-400 bg-amber-500/10 border border-amber-500/20 px-2.5 py-1 rounded-md">Indikator 1.1</span>
+                        <h3 class="text-xs text-zinc-400 mt-1.5">Simulasi ASAS Sejarah Kelas XI (Paket Lengkap 40 Soal)</h3>
+                    </div>
+                    <div class="text-right">
+                        <span id="quiz-progress-text" class="text-sm font-bold text-white">Soal 1 / 40</span>
+                        <div class="w-36 h-2 bg-zinc-800 rounded-full overflow-hidden mt-1.5">
+                            <div id="quiz-progress-bar" class="h-full bg-amber-500 transition-all duration-300" style="width: 2.5%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question Text -->
+                <div class="mb-6">
+                    <p id="quiz-question" class="font-display font-bold text-base sm:text-lg text-white leading-relaxed whitespace-pre-line">
+                        Memuat soal...
+                    </p>
+                </div>
+
+                <!-- Options Container -->
+                <div id="quiz-options" class="space-y-3 mb-6">
+                    <!-- Options injected via JS -->
+                </div>
+
+                <!-- Explanation Box (Hidden until answered) -->
+                <div id="quiz-explanation" class="hidden p-4 rounded-xl bg-zinc-950 border border-zinc-800 mb-6 text-sm">
+                    <div id="explanation-status" class="font-bold mb-1.5 flex items-center gap-1.5"></div>
+                    <p id="explanation-text" class="text-zinc-300 text-xs sm:text-sm leading-relaxed"></p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex items-center justify-between pt-2">
+                    <button id="quiz-prev-btn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 disabled:opacity-40 disabled:cursor-not-allowed text-zinc-200 font-semibold text-sm transition flex items-center gap-1.5">
+                        <i data-lucide="arrow-left" class="w-4 h-4"></i> Sebelumnya
+                    </button>
+                    <button id="quiz-next-btn" onclick="nextQuestion()" class="px-6 py-3 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition flex items-center gap-2 shadow-md">
+                        <span>Soal Berikutnya</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Result Screen (Hidden until finished) -->
+            <div id="quiz-result" class="hidden bg-zinc-900 rounded-2xl border border-zinc-800 p-8 shadow-lg text-center">
+                <div class="w-20 h-20 bg-amber-500/15 border border-amber-500/30 text-amber-400 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i data-lucide="trophy" class="w-10 h-10"></i>
+                </div>
+                <h2 class="font-display font-extrabold text-2xl text-white mb-1">Latihan 40 Soal Selesai!</h2>
+                <p id="result-feedback" class="text-sm text-zinc-400 mb-6">Mantap! Kamu sudah menyelesaikan seluruh paket soal berdasarkan kisi-kisi ASAS.</p>
+                
+                <div class="inline-block bg-zinc-950 border border-zinc-800 rounded-2xl px-8 py-5 mb-6">
+                    <div class="text-xs font-bold uppercase tracking-wider text-zinc-500 mb-1">Skor Akhir Kamu</div>
+                    <div id="result-score" class="font-display font-extrabold text-4xl text-amber-400">0 / 100</div>
+                    <div id="result-correct-count" class="text-xs font-medium text-zinc-300 mt-1">Benar 0 dari 40 soal</div>
+                </div>
+
+                <div class="flex flex-wrap justify-center gap-3">
+                    <button onclick="restartQuiz()" class="px-5 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-zinc-950 font-bold text-sm transition flex items-center gap-2">
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i> Ulangi 40 Soal
+                    </button>
+                    <button onclick="switchTab('materi')" class="px-5 py-2.5 rounded-xl bg-zinc-800 hover:bg-zinc-700 text-zinc-200 border border-zinc-700 font-semibold text-sm transition flex items-center gap-2">
+                        <i data-lucide="book-open" class="w-4 h-4 text-amber-400"></i> Review Materi Lagi
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-zinc-900 mt-12 py-6 text-center text-xs text-zinc-500">
+        <p>Dibuat khusus untuk persiapan ASAS Sejarah Kelas XI Semester Ganjil • Dark Mode Edition</p>
+    </footer>
+
+    <!-- Application Logic -->
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // ==================== TAB NAVIGATION ====================
+        function switchTab(tabName) {
+            document.getElementById('section-materi').classList.add('hidden');
+            document.getElementById('section-flashcard').classList.add('hidden');
+            document.getElementById('section-kuis').classList.add('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-zinc-800', 'text-amber-400', 'shadow-sm');
+                btn.classList.add('text-zinc-400');
+            });
+
+            document.getElementById(`section-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabName}`);
+            activeBtn.classList.remove('text-zinc-400');
+            activeBtn.classList.add('bg-zinc-800', 'text-amber-400', 'shadow-sm');
+        }
+
+        // ==================== FILTER MATERI ====================
+        function filterMateri(bab, btnEl) {
+            document.querySelectorAll('.filter-bab-btn').forEach(btn => {
+                btn.classList.remove('bg-amber-500', 'text-zinc-950');
+                btn.classList.add('bg-zinc-800', 'text-zinc-300');
+            });
+            btnEl.classList.remove('bg-zinc-800', 'text-zinc-300');
+            btnEl.classList.add('bg-amber-500', 'text-zinc-950');
+
+            document.querySelectorAll('.bab-container').forEach(container => {
+                if (bab === 'all' || container.dataset.bab === bab) {
+                    container.classList.remove('hidden');
+                } else {
+                    container.classList.add('hidden');
+                }
+            });
+        }
+
+        // ==================== FLASHCARDS DATA & LOGIC ====================
+        const flashcardsData = [
+            {
+                category: "Bab I: Kolonialisme",
+                q: "Apa peristiwa di Eropa tahun 1453 yang memicu penjelajahan samudra bangsa Barat ke Nusantara?",
+                a: "Jatuhnya Kota Konstantinopel ke tangan Turki Usmani (Sultan Mehmed II), yang memutus jalur perdagangan rempah-rempah Eropa–Asia."
+            },
+            {
+                category: "Bab I: Kolonialisme",
+                q: "Sebutkan kepanjangan dan arti semboyan 3G!",
+                a: "Gold (memburu kekayaan/rempah), Gospel (menyebarkan agama Nasrani), dan Glory (mencari kejayaan/tanah jajahan)."
+            },
+            {
+                category: "Bab I: VOC",
+                q: "Apa nama hak istimewa VOC yang membuatnya bertindak layaknya sebuah negara, dan sebutkan 3 contohnya?",
+                a: "Hak Oktroi. Contohnya: hak monopoli dagang, hak memiliki tentara & berperang, hak mencetak uang sendiri, dan hak membuat perjanjian dengan raja lokal."
+            },
+            {
+                category: "Bab I: Kebijakan Kolonial",
+                q: "Bandingkan kebijakan ikonik Herman Willem Daendels dengan Thomas Stamford Raffles!",
+                a: "Daendels (Prancis): Membangun Jalan Raya Pos Anyer–Panarukan (1.000 km) & kerja rodi. Raffles (Inggris): Menerapkan Sistem Sewa Tanah (Landrent)."
+            },
+            {
+                category: "Bab I: Tanam Paksa",
+                q: "Siapa pencetus Sistem Tanam Paksa (Cultuurstelsel) dan apa tujuan utamanya?",
+                a: "Johannes van den Bosch (1830). Tujuannya mengisi kas negara Belanda yang kosong akibat Perang Diponegoro dan Perang Belgia."
+            },
+            {
+                category: "Bab II: Perlawanan Daerah",
+                q: "Apa sebab khusus meletusnya Perang Diponegoro (1825–1830)?",
+                a: "Belanda memasang patok-patok pembangunan jalan yang melintasi tanah dan makam leluhur Pangeran Diponegoro di Tegalrejo tanpa izin."
+            },
+            {
+                category: "Bab II: Perlawanan Daerah",
+                q: "Bagaimana awal mula terjadinya Perang Padri di Sumatera Barat?",
+                a: "Berawal dari konflik internal antara Kaum Padri (ulama yang ingin memurnikan ajaran Islam) melawan Kaum Adat, lalu Belanda ikut campur membantu Kaum Adat."
+            },
+            {
+                category: "Bab II: Evaluasi Perlawanan",
+                q: "Sebutkan 4 kelemahan perlawanan bangsa Indonesia sebelum abad ke-20 (Ingat: L-K-S-D)!",
+                a: "1) Lokal/kedaerahan, 2) Kharisma pemimpin (bergantung pada 1 tokoh), 3) Senjata tradisional, dan 4) Divide et impera (mudah diadu domba)."
+            },
+            {
+                category: "Bab III: Politik Etis",
+                q: "Apa isi Trias Van Deventer (Politik Etis) dan mana yang menjadi 'bumerang' bagi Belanda?",
+                a: "Irigasi, Emigrasi, dan Edukasi. Program Edukasi (pendidikan) menjadi bumerang karena melahirkan golongan terpelajar yang memimpin pergerakan nasional."
+            },
+            {
+                category: "Bab III: Faktor Eksternal",
+                q: "Mengapa kemenangan Jepang atas Rusia pada tahun 1905 membangkitkan nasionalisme di Indonesia?",
+                a: "Karena membuktikan bahwa bangsa Asia mampu mengalahkan bangsa kulit putih (Eropa), sehingga meruntuhkan mitos superioritas bangsa Barat."
+            },
+            {
+                category: "Bab III: Organisasi Pergerakan",
+                q: "Apa perbedaan mendasar orientasi perjuangan Budi Utomo dengan Indische Partij?",
+                a: "Budi Utomo bersifat moderat/kooperatif dan fokus sosial-budaya Jawa. Indische Partij (Tiga Serangkai) bersifat radikal/non-kooperatif dan tegas menuntut Indonesia merdeka."
+            },
+            {
+                category: "Bab III: Sumpah Pemuda",
+                q: "Apa makna terpenting peristiwa Sumpah Pemuda 28 Oktober 1928 bagi bangsa Indonesia?",
+                a: "Menjadi tonggak integrasi nasional yang meleburkan sifat kedaerahan organisasi pemuda menjadi satu identitas: bertanah air, berbangsa, dan berbahasa satu, Indonesia."
+            }
+        ];
+
+        let currentCardIndex = 0;
+        let isFlipped = false;
+
+        function renderCard() {
+            const card = flashcardsData[currentCardIndex];
+            const inner = document.getElementById('flashcard-inner');
+            
+            if (isFlipped) {
+                inner.classList.remove('rotate-y-180');
+                isFlipped = false;
+            }
+
+            setTimeout(() => {
+                document.getElementById('fc-category').textContent = card.category;
+                document.getElementById('fc-counter').textContent = `Kartu ${currentCardIndex + 1} dari ${flashcardsData.length}`;
+                document.getElementById('fc-question').textContent = card.q;
+                document.getElementById('fc-answer').textContent = card.a;
+            }, 150);
+        }
+
+        function flipCard() {
+            const inner = document.getElementById('flashcard-inner');
+            isFlipped = !isFlipped;
+            if (isFlipped) {
+                inner.classList.add('rotate-y-180');
+            } else {
+                inner.classList.remove('rotate-y-180');
+            }
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % flashcardsData.length;
+            renderCard();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + flashcardsData.length) % flashcardsData.length;
+            renderCard();
+        }
+
+        function shuffleCards() {
+            for (let i = flashcardsData.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [flashcardsData[i], flashcardsData[j]] = [flashcardsData[j], flashcardsData[i]];
+            }
+            currentCardIndex = 0;
+            renderCard();
+        }
+
+        // ==================== QUIZ DATA (40 SOAL LENGKAP SESUAI KISI-KISI) ====================
+        const quizData = [
+            // --- BAB I: KOLONIALISME & IMPERIALISME (Soal 1 - 14) ---
+            {
+                indicator: "Indikator 1.1 • Latar Belakang Kedatangan Barat",
+                question: "Runtuhnya Kota Konstantinopel ke tangan Turki Usmani pada tahun 1453 berdampak besar bagi bangsa-bangsa Eropa karena...",
+                options: [
+                    "Menyebabkan perang saudara antar kerajaan di Eropa Barat",
+                    "Memutus jalur perdagangan rempah-rempah dari Asia ke Eropa sehingga harganya melambung tinggi",
+                    "Membuka akses bebas bagi pedagang Eropa untuk berlayar melalui Laut Tengah",
+                    "Menghancurkan seluruh armada kapal dagang milik Portugis dan Spanyol",
+                    "Memaksa Paus membagi dunia menjadi dua wilayah kekuasaan di Tordesillas"
+                ],
+                correct: 1,
+                explanation: "Jatuhnya Konstantinopel (1453) membuat akses bangsa Eropa ke pusat perdagangan rempah-rempah di Laut Tengah ditutup oleh Turki Usmani, mendorong mereka mencari jalur laut langsung ke Nusantara."
+            },
+            {
+                indicator: "Indikator 1.1 • Semboyan 3G",
+                question: "Dalam semboyan 3G yang melatarbelakangi kedatangan bangsa Barat ke Nusantara, motivasi bangsa Portugis dan Spanyol yang diwujudkan melalui misi penyebaran agama Katolik disebut...",
+                options: ["Gold", "Glory", "Gospel", "Merkantilisme", "Imperialisme Modern"],
+                correct: 2,
+                explanation: "Gospel berasal dari kata 'God's Spell' (Injil), yaitu misi suci bangsa Barat untuk menyebarkan agama Nasrani di wilayah baru."
+            },
+            {
+                indicator: "Indikator 1.1 • Faktor Pendukung Penjelajahan",
+                question: "Selain motivasi 3G, penjelajahan samudra bangsa Eropa pada abad ke-15 juga didukung oleh perkembangan ilmu pengetahuan dan teknologi, yaitu...",
+                options: [
+                    "Penemuan mesin uap oleh James Watt dan pembangunan Terusan Suez",
+                    "Ditemukannya kompas, teknik pembuatan kapal karavel, serta teori Heliosentris Copernicus",
+                    "Munculnya paham sosialisme dan komunisme di Eropa Timur",
+                    "Penemuan pesawat terbang dan telegraf nirkabel",
+                    "Berakhirnya Perang Dunia I dan terbentuknya Liga Bangsa-Bangsa"
+                ],
+                correct: 1,
+                explanation: "Penemuan kompas sebagai penunjuk arah, kapal karavel yang tahan ombak samudra, serta teori Copernicus bahwa bumi itu bulat memberi keberanian bagi pelaut Eropa."
+            },
+            {
+                indicator: "Indikator 1.1 • Kedatangan Bangsa Eropa",
+                question: "Bangsa Eropa pertama yang berhasil mencapai pusat penghasil rempah-rempah di Kepulauan Maluku pada tahun 1512 dipimpin oleh...",
+                options: [
+                    "Cornelis de Houtman dan Pieter Keyzer",
+                    "Sir Francis Drake dan Thomas Cavendish",
+                    "Antonio de Abreu dan Francisco Serrao",
+                    "Christophorus Columbus dan Amerigo Vespucci",
+                    "Jacob van Neck dan Wybrand van Warwyck"
+                ],
+                correct: 2,
+                explanation: "Setelah menaklukkan Malaka (1511) di bawah Alfonso de Albuquerque, Portugis mengirim ekspedisi ke Maluku pada 1512 yang dipimpin Antonio de Abreu dan Francisco Serrao."
+            },
+            {
+                indicator: "Indikator 1.2 • Tujuan Pembentukan VOC",
+                question: "Pada tanggal 20 Maret 1602, pemerintah Belanda membentuk kongsi dagang VOC dengan tujuan utama...",
+                options: [
+                    "Membantu kerajaan-kerajaan di Nusantara mengusir pedagang Portugis secara cuma-cuma",
+                    "Menghindari persaingan tidak sehat antarpedagang Belanda sendiri dan menghadapi persaingan kongsi dagang bangsa lain (seperti EIC Inggris)",
+                    "Menyebarkan agama Kristen Protestan di seluruh wilayah Pulau Jawa dan Sumatera",
+                    "Membangun sistem pendidikan modern bagi masyarakat pribumi di Batavia",
+                    "Menghapuskan sistem monopoli perdagangan rempah-rempah di Asia Tenggara"
+                ],
+                correct: 1,
+                explanation: "Sebelum VOC berdiri, pedagang Belanda saling bersaing sendiri sehingga harga rempah di Eropa jatuh. VOC dibentuk untuk menyatukan kekuatan dagang Belanda."
+            },
+            {
+                indicator: "Indikator 1.2 • Hak Oktroi VOC",
+                question: "Perbedaan mendasar antara kongsi dagang VOC dengan pedagang swasta biasa terletak pada kepemilikan Hak Oktroi. Berikut ini yang BUKAN termasuk isi Hak Oktroi VOC adalah...",
+                options: [
+                    "Hak melakukan monopoli perdagangan di wilayah timur Tanjung Harapan",
+                    "Hak membentuk angkatan perang dan menyatakan perang dengan kerajaan lokal",
+                    "Hak mencetak dan mengedarkan mata uang sendiri",
+                    "Hak membebaskan seluruh rakyat Nusantara dari kewajiban membayar pajak",
+                    "Hak mengangkat pegawai dan mendirikan benteng pertahanan"
+                ],
+                correct: 3,
+                explanation: "VOC tidak membebaskan rakyat dari pajak, justru mewajibkan penyerahan wajib (Verplichte Leverantien) dan pajak hasil bumi (Contingenten). Hak Oktroi membuat VOC bertindak layaknya negara."
+            },
+            {
+                indicator: "Indikator 1.2 • Kebijakan Monopoli VOC",
+                question: "Untuk mempertahankan harga rempah-rempah di pasar Eropa agar tidak jatuh akibat kelebihan produksi di Maluku, VOC menerapkan kebijakan pemusnahan tanaman pala dan cengkeh milik rakyat yang disebut...",
+                options: ["Pelayaran Hongi", "Hak Ekstirpasi", "Contingenten", "Preanger Stelsel", "Verplichte Leverantien"],
+                correct: 1,
+                explanation: "Hak Ekstirpasi adalah hak VOC untuk menebang/memusnahkan tanaman rempah-rempah guna mengendalikan jumlah produksi dan menjaga harga tetap tinggi."
+            },
+            {
+                indicator: "Indikator 1.2 • Kemunduran VOC",
+                question: "Pada tanggal 31 Desember 1799, VOC resmi dibubarkan oleh pemerintah Belanda karena mengalami kebangkrutan. Faktor internal utama penyebab kebangkrutan VOC adalah...",
+                options: [
+                    "Kalah bersaing dengan kongsi dagang Prancis di Laut Jawa",
+                    "Banyaknya pegawai VOC yang melakukan korupsi, biaya perang yang besar, dan utang yang menumpuk",
+                    "Rakyat Maluku berhenti menanam cengkeh dan pala secara serentak",
+                    "Terjadinya bencana tsunami besar yang menghancurkan markas VOC di Batavia",
+                    "Seluruh saham VOC dibeli oleh kerajaan Inggris"
+                ],
+                correct: 1,
+                explanation: "Korupsi yang merajalela di kalangan pejabat VOC (sampai-sampai VOC diplesetkan menjadi Vergaan Onder Corruptie / tenggelam karena korupsi) membuat utang VOC membengkak."
+            },
+            {
+                indicator: "Indikator 1.3 • Kebijakan Daendels",
+                question: "Perhatikan kebijakan berikut:\n1) Membangun Jalan Raya Pos dari Anyer hingga Panarukan\n2) Menerapkan sistem sewa tanah (Landrent)\n3) Membagi Pulau Jawa menjadi 9 prefektur\n4) Menghapus sistem kerja rodi dan perbudakan\nKebijakan yang diterapkan oleh Gubernur Jenderal Herman Willem Daendels ditunjukkan oleh nomor...",
+                options: ["1 dan 2", "1 dan 3", "2 dan 3", "2 dan 4", "3 dan 4"],
+                correct: 1,
+                explanation: "Daendels membangun Jalan Raya Pos Anyer–Panarukan (1) untuk pertahanan Jawa dari Inggris dan membagi Jawa menjadi 9 prefektur (3). Nomor 2 dan 4 adalah kebijakan Raffles."
+            },
+            {
+                indicator: "Indikator 1.3 • Tujuan Jalan Raya Pos",
+                question: "Tujuan utama Herman Willem Daendels memerintahkan pembangunan Jalan Raya Pos (De Groote Postweg) sepanjang ±1.000 km dari Anyer ke Panarukan adalah...",
+                options: [
+                    "Mempermudah wisatawan Eropa menikmati pemandangan alam Pulau Jawa",
+                    "Memperlancar mobilitas pasukan dan logistik militer dalam mempertahankan Pulau Jawa dari serangan Inggris",
+                    "Membuka jalur perdagangan bebas antara kerajaan-kerajaan di Jawa",
+                    "Menghubungkan seluruh pelabuhan ekspor gula milik pengusaha swasta Inggris",
+                    "Mengurangi angka pengangguran di kalangan petani pedesaan Jawa"
+                ],
+                correct: 1,
+                explanation: "Daendels dikirim oleh Louis Napoleon (Prancis) dengan tugas utama mempertahankan Pulau Jawa dari ancaman serangan armada Inggris."
+            },
+            {
+                indicator: "Indikator 1.3 • Kebijakan Raffles (Landrent)",
+                question: "Salah satu alasan utama Thomas Stamford Raffles menerapkan sistem Sewa Tanah (Landrent) di Pulau Jawa adalah...",
+                options: [
+                    "Mengembalikan kekuasaan penuh para bupati atas tanah-tanah di pedesaan",
+                    "Memaksa petani menanam kopi dan tebu untuk diekspor ke London",
+                    "Mengganti sistem penyerahan wajib dengan sistem pajak uang karena pemerintah dianggap pemilik sah seluruh tanah",
+                    "Membangun jalur kereta api lintas Jawa untuk memperlancar distribusi barang",
+                    "Mempertahankan Pulau Jawa dari serangan balasan pasukan Prancis"
+                ],
+                correct: 2,
+                explanation: "Raffles berpandangan bahwa pemerintah Inggris adalah pemilik sah seluruh tanah di Jawa, sehingga rakyat yang menggarapnya berstatus penyewa dan wajib membayar sewa (pajak) berupa uang."
+            },
+            {
+                indicator: "Indikator 1.3 • Kegagalan Sistem Sewa Tanah",
+                question: "Dalam pelaksanaannya, sistem Sewa Tanah (Landrent) yang diterapkan Raffles mengalami kegagalan dan sulit dijalankan secara optimal di Pulau Jawa karena...",
+                options: [
+                    "Masyarakat pedesaan Jawa saat itu belum terbiasa menggunakan mata uang sebagai alat pembayaran pajak",
+                    "Tanah di Pulau Jawa terlalu tandus untuk ditanami padi dan palawija",
+                    "Seluruh bupati di Jawa memboikot hasil panen dan membakar sawah mereka",
+                    "Pemerintah Inggris melarang petani menjual hasil panennya ke pasar lokal",
+                    "Masa pemerintahan Raffles berlangsung selama lebih dari 30 tahun"
+                ],
+                correct: 0,
+                explanation: "Ekonomi masyarakat desa di Jawa saat itu masih bersifat tradisional (barter/hasil bumi) sehingga kesulitan membayar pajak menggunakan uang tunai, ditambah minimnya pegawai pengukur tanah."
+            },
+            {
+                indicator: "Indikator 1.4 • Latar Belakang Tanam Paksa",
+                question: "Gubernur Jenderal Johannes van den Bosch memperkenalkan Sistem Tanam Paksa (Cultuurstelsel) pada tahun 1830 dengan latar belakang...",
+                options: [
+                    "Keinginan Belanda menyejahterakan petani Jawa melalui pertanian modern",
+                    "Kas negara Belanda yang kosong akibat biaya Perang Diponegoro (1825–1830) dan Perang Kemerdekaan Belgia",
+                    "Desakan dari kaum humanis Belanda agar kerja rodi segera dihapuskan",
+                    "Melimpahnya cadangan emas di bank sentral Belanda yang perlu diinvestasikan",
+                    "Kegagalan Inggris dalam mengelola perkebunan teh di wilayah Priangan"
+                ],
+                correct: 1,
+                explanation: "Belanda mengalami krisis keuangan parah akibat membiayai Perang Diponegoro di Jawa dan perang pemisahan diri Belgia di Eropa."
+            },
+            {
+                indicator: "Indikator 1.4 • Dampak Tanam Paksa",
+                question: "Pelaksanaan Sistem Tanam Paksa (1830–1870) menimbulkan dampak kontradiktif bagi Indonesia. Selain menyebabkan kemiskinan dan kelaparan di berbagai daerah, dampak positif yang dirasakan rakyat Indonesia adalah...",
+                options: [
+                    "Petani mendapatkan pembagian keuntungan ekspor secara adil dari pemerintah Belanda",
+                    "Rakyat terbebas dari segala bentuk pajak tanah dan kerja wajib",
+                    "Rakyat Indonesia mulai mengenal berbagai jenis tanaman ekspor baru yang laku di pasar dunia",
+                    "Seluruh desa di Pulau Jawa memperoleh fasilitas irigasi modern secara merata",
+                    "Munculnya kelas pengusaha pribumi yang menguasai perdagangan kopi di Eropa"
+                ],
+                correct: 2,
+                explanation: "Meskipun menyengsarakan akibat penyimpangan aturan, Tanam Paksa membuat petani Indonesia mengenal teknik budidaya komoditas ekspor baru bernilai jual tinggi seperti kopi, teh, tebu, dan nila."
+            },
+
+            // --- BAB II: PERLAWANAN BANGSA INDONESIA (Soal 15 - 26) ---
+            {
+                indicator: "Indikator 2.1 • Perlawanan Terhadap Portugis",
+                question: "Perlawanan rakyat Ternate terhadap bangsa Portugis pada tahun 1570 yang dipimpin oleh Sultan Baabullah dipicu oleh peristiwa...",
+                options: [
+                    "Penyerangan armada Portugis ke Pelabuhan Sunda Kelapa",
+                    "Pembunuhan Sultan Hairun secara licik oleh Portugis di dalam Benteng Sao Paulo",
+                    "Pembangunan jalan raya pos yang melintasi wilayah Kesultanan Ternate",
+                    "Kerja sama Portugis dengan VOC untuk memonopoli perdagangan cengkeh",
+                    "Penerapan sistem sewa tanah oleh gubernur Portugis di Maluku"
+                ],
+                correct: 1,
+                explanation: "Sultan Hairun dijebak dengan undangan perundingan damai di Benteng Sao Paulo lalu dibunuh. Putranya, Sultan Baabullah, bangkit mengepung benteng hingga berhasil mengusir Portugis dari Ternate (1575)."
+            },
+            {
+                indicator: "Indikator 2.1 • Perlawanan Mataram Terhadap VOC",
+                question: "Sultan Agung dari Mataram melancarkan serangan besar-besaran ke markas VOC di Batavia sebanyak dua kali (1628 dan 1629). Salah satu penyebab utama kegagalan serangan kedua pasukan Mataram adalah...",
+                options: [
+                    "Pasukan Mataram tidak membawa senjata tajam maupun meriam sama sekali",
+                    "Lumbung-lumbung perbekalan makanan pasukan Mataram di Karawang dan Tegal dibakar oleh mata-mata VOC",
+                    "Sultan Agung ditangkap oleh Jan Pieterszoon Coen di tengah pertempuran",
+                    "Terjadinya pemberontakan rakyat Banten yang membantu pertahanan VOC",
+                    "Pasukan Mataram tersesat di hutan belantara dan tidak pernah sampai ke Batavia"
+                ],
+                correct: 1,
+                explanation: "Jarak yang jauh dari Mataram ke Batavia disiasati Sultan Agung dengan membangun lumbung padi di Karawang dan Tegal, namun lumbung tersebut dibakar VOC sehingga pasukan Mataram kelaparan dan terserang wabah penyakit."
+            },
+            {
+                indicator: "Indikator 2.1 • Perang Padri",
+                question: "Perang Padri (1821–1837) di Sumatera Barat memiliki dinamika yang unik dibandingkan perang daerah lainnya karena...",
+                options: [
+                    "Dipicu oleh pemasangan patok jalan Belanda di atas tanah makam leluhur raja",
+                    "Berawal dari konflik internal antara Kaum Padri dan Kaum Adat yang kemudian bersatu melawan Belanda",
+                    "Dipimpin langsung oleh seorang utusan khusus dari Kesultanan Turki Usmani",
+                    "Berhasil mengusir Belanda sepenuhnya dari seluruh Pulau Sumatera",
+                    "Terjadi akibat penolakan rakyat terhadap pelaksanaan Politik Etis"
+                ],
+                correct: 1,
+                explanation: "Perang Padri awalnya perang saudara antara Kaum Padri (ulama) vs Kaum Adat. Setelah sadar Belanda hanya ingin menguasai Minangkabau, keduanya bersatu melalui Plakat Puncak Pato."
+            },
+            {
+                indicator: "Indikator 2.1 • Perang Diponegoro",
+                question: "Sebab khusus yang memicu meletusnya Perang Diponegoro (1825–1830) di Yogyakarta adalah...",
+                options: [
+                    "Belanda melarang masyarakat Yogyakarta melaksanakan ibadah haji ke Mekah",
+                    "Pemasangan patok-patok pembangunan jalan oleh Belanda yang melintasi tanah dan makam leluhur Pangeran Diponegoro di Tegalrejo tanpa izin",
+                    "Penangkapan Kyai Mojo dan Sentot Prawirodirjo oleh Jenderal De Kock",
+                    "Penerapan sistem tanam paksa tebu di lingkungan Keraton Yogyakarta",
+                    "Penghapusan jabatan sultan di Kesultanan Ngayogyakarta Hadiningrat"
+                ],
+                correct: 1,
+                explanation: "Tindakan Residen Smissaert memasang patok jalan melintasi makam leluhur Pangeran Diponegoro di Tegalrejo dianggap sebagai penghinaan besar dan memicu perang terbuka."
+            },
+            {
+                indicator: "Indikator 2.1 • Strategi Belanda di Perang Diponegoro",
+                question: "Untuk mempersempit ruang gerak pasukan gerilya Pangeran Diponegoro, Jenderal De Kock menerapkan taktik perang yang dikenal dengan nama...",
+                options: ["Cultuurstelsel", "Benteng Stelsel", "Pelayaran Hongi", "Continental Stelsel", "Open Door Policy"],
+                correct: 1,
+                explanation: "Benteng Stelsel adalah taktik mendirikan benteng-benteng pertahanan di setiap wilayah yang berhasil dikuasai Belanda untuk mengepung dan memutus komunikasi pasukan Diponegoro."
+            },
+            {
+                indicator: "Indikator 2.1 • Perang Banjar",
+                question: "Perang Banjar (1859–1905) di Kalimantan Selatan yang dipimpin oleh Pangeran Antasari meletus akibat...",
+                options: [
+                    "Campur tangan Belanda dalam urusan suksesi takhta Kesultanan Banjar dengan mengangkat Pangeran Tamjidillah yang tidak disukai rakyat",
+                    "Pembangunan jalur kereta api trans-Kalimantan oleh perusahaan swasta Belanda",
+                    "Penolakan rakyat Banjar terhadap kedatangan pasukan Inggris di Banjarmasin",
+                    "Perebutan wilayah tambang emas antara Kesultanan Banjar dan Kesultanan Kutai",
+                    "Diberlakukannya Undang-Undang Agraria tahun 1870 di wilayah Kalimantan"
+                ],
+                correct: 0,
+                explanation: "Belanda melanggar wasiat Sultan Adam dengan mengangkat Pangeran Tamjidillah sebagai sultan (padahal pewaris sahnya Pangeran Hidayatullah), memicu perlawanan rakyat bersama Pangeran Antasari."
+            },
+            {
+                indicator: "Indikator 2.2 • Evaluasi Strategi Perlawanan",
+                question: "Perlawanan rakyat Nusantara terhadap kolonialisme sebelum abad ke-20 (seperti Perang Diponegoro dan Perang Aceh) pada akhirnya selalu mengalami kegagalan. Faktor internal utama penyebab kegagalan tersebut adalah...",
+                options: [
+                    "Jumlah penduduk Indonesia saat itu masih sangat sedikit dibanding tentara Belanda",
+                    "Rakyat Indonesia tidak memiliki semangat pantang menyerah dalam berperang",
+                    "Perjuangan masih bersifat kedaerahan dan sangat bergantung pada kharisma seorang pemimpin",
+                    "Tidak adanya tokoh ulama maupun bangsawan yang bersedia memimpin perang",
+                    "Belanda selalu menggunakan senjata nuklir dan pesawat tempur modern"
+                ],
+                correct: 2,
+                explanation: "Perlawanan sebelum abad ke-20 bersifat lokal (belum ada koordinasi nasional) dan bertumpu pada satu pemimpin sentral. Begitu pemimpinnya tertangkap, perlawanan langsung padam."
+            },
+            {
+                indicator: "Indikator 2.2 • Politik Adu Domba",
+                question: "Salah satu strategi politik Belanda yang paling efektif melemahkan kerajaan-kerajaan di Nusantara sebelum abad ke-20 adalah memanfaatkan konflik internal istana untuk memecah belah persatuan, yang dikenal dengan istilah...",
+                options: ["Pax Nederlandica", "Devide et Impera", "Batig Slot", "Poenale Sanctie", "Volksraad"],
+                correct: 1,
+                explanation: "Devide et Impera (politik pecah belah / adu domba) sering digunakan VOC maupun Hindia Belanda untuk melemahkan kerajaan lokal dari dalam."
+            },
+            {
+                indicator: "Indikator 2.3 • Tokoh Sultan Hasanuddin",
+                question: "Karena kegigihannya dalam menentang monopoli perdagangan VOC di wilayah Indonesia bagian timur, Sultan Hasanuddin dari Kerajaan Gowa-Tallo mendapat julukan...",
+                options: [
+                    "Pangeran Sabrang Lor",
+                    "Ayam Jantan dari Timur",
+                    "Si Tuan Besar Guntur",
+                    "Mutiara dari Nusa Laut",
+                    "Singa Podium dari Surabaya"
+                ],
+                correct: 1,
+                explanation: "Belanda menjuluki Sultan Hasanuddin 'De Haantjes van Het Oosten' (Ayam Jantan dari Timur) karena keberaniannya melawan dominasi VOC di Makassar."
+            },
+            {
+                indicator: "Indikator 2.3 • Tokoh Pattimura",
+                question: "Perlawanan rakyat Maluku pada tahun 1817 terhadap kembalinya kekuasaan kolonial Belanda ditandai dengan keberhasilan merebut Benteng Duurstede di Saparua yang dipimpin oleh...",
+                options: [
+                    "Sultan Nuku",
+                    "Thomas Matulessy (Kapitan Pattimura)",
+                    "Sisingamangaraja XII",
+                    "Teuku Cik Di Tiro",
+                    "I Gusti Ketut Jelantik"
+                ],
+                correct: 1,
+                explanation: "Thomas Matulessy (Kapitan Pattimura) bersama Christina Martha Tiahahu memimpin rakyat Saparua merebut Benteng Duurstede pada Mei 1817."
+            },
+            {
+                indicator: "Indikator 2.3 • Peran Snouck Hurgronje di Aceh",
+                question: "Untuk mematahkan perlawanan rakyat Aceh yang sangat tangguh, pemerintah Hindia Belanda mengutus seorang ahli budaya Islam bernama Dr. Snouck Hurgronje. Strategi yang ia sarankan kepada Belanda adalah...",
+                options: [
+                    "Membangun Benteng Stelsel di setiap sudut desa di Aceh",
+                    "Mengajak Sultan Aceh berunding di atas kapal perang Belanda",
+                    "Memecah belah persatuan masyarakat Aceh antara kaum bangsawan (Uleebalang) dengan kaum Ulama",
+                    "Memberikan otonomi khusus dan kebebasan berdagang lada bagi rakyat Aceh",
+                    "Membakar seluruh hutan di pedalaman Aceh untuk menghentikan perang gerilya"
+                ],
+                correct: 2,
+                explanation: "Snouck Hurgronje menyarankan agar Belanda mendekati kaum bangsawan (Uleebalang) dengan tawaran jabatan dan menumpas habis kaum Ulama yang dianggap sebagai penggerak utama perang jihad."
+            },
+            {
+                indicator: "Indikator 2.3 • Perang Puputan Bali",
+                question: "Perlawanan rakyat Bali melawan kolonialisme Belanda pada abad ke-19 (seperti Perang Jagaraga yang dipimpin I Gusti Ketut Jelantik) terkenal dengan semangat 'Puputan', yang artinya...",
+                options: [
+                    "Perang gerilya dengan bersembunyi di hutan belantara",
+                    "Perang habis-habisan sampai titik darah penghabisan demi kehormatan dan harga diri",
+                    "Perundingan damai dengan menyerahkan sebagian wilayah pelabuhan",
+                    "Strategi memblokade jalur perdagangan laut di Selat Bali",
+                    "Serangan mendadak pada malam hari ke benteng pertahanan musuh"
+                ],
+                correct: 1,
+                explanation: "Puputan adalah tradisi perlawanan masyarakat Bali untuk bertempur hingga titik darah penghabisan daripada harus menyerah dan hidup di bawah penjajahan."
+            },
+
+            // --- BAB III: MUNCULNYA PERGERAKAN NASIONAL (Soal 27 - 40) ---
+            {
+                indicator: "Indikator 3.1 • Politik Etis",
+                question: "Pelaksanaan Politik Etis (Trias Van Deventer) pada awal abad ke-20 ternyata menjadi 'senjata makan tuan' bagi pemerintah kolonial Belanda karena...",
+                options: [
+                    "Program irigasi membuat petani pribumi menjadi lebih kaya daripada pengusaha Belanda",
+                    "Program emigrasi memicu pemberontakan besar-besaran di Pulau Kalimantan",
+                    "Program edukasi melahirkan golongan terpelajar yang sadar akan nasib bangsanya dan mempelopori pergerakan nasional",
+                    "Anggaran belanja negara Belanda bangkrut total untuk membiayai sekolah rakyat",
+                    "Seluruh lulusan sekolah Belanda langsung membentuk tentara bersenjata melawan Gubernur Jenderal"
+                ],
+                correct: 2,
+                explanation: "Program Edukasi melahirkan kaum intelektual/elit baru pribumi yang menggunakan pemikiran modern dan organisasi untuk membangkitkan kesadaran nasional."
+            },
+            {
+                indicator: "Indikator 3.1 • Penyimpangan Politik Etis",
+                question: "Dalam praktiknya, pelaksanaan Trias Van Deventer mengalami banyak penyimpangan oleh pemerintah kolonial Belanda. Contoh penyimpangan dalam bidang emigrasi (transmigrasi) adalah...",
+                options: [
+                    "Mengirimkan pelajar Indonesia untuk bersekolah gratis di negara Belanda",
+                    "Memindahkan penduduk Jawa secara paksa untuk dijadikan kuli kontrak di perkebunan-perkebunan milik asing di Sumatera",
+                    "Membangun saluran irigasi modern khusus untuk sawah milik petani miskin",
+                    "Memberikan modal usaha kepada pedagang pribumi di kota-kota besar",
+                    "Membebaskan seluruh tahanan politik dari pengasingan di Boven Digoel"
+                ],
+                correct: 1,
+                explanation: "Program emigrasi diselewengkan untuk memenuhi kebutuhan tenaga kerja murah (kuli kontrak) di perkebunan swasta asing di Sumatera Timur dengan aturan kejam (Poenale Sanctie)."
+            },
+            {
+                indicator: "Indikator 3.2 • Faktor Internal Pergerakan Nasional",
+                question: "Berikut ini yang merupakan faktor INTERNAL pendorong lahirnya pergerakan nasional Indonesia pada awal abad ke-20 adalah...",
+                options: [
+                    "Kemenangan Jepang atas Rusia dalam perang tahun 1905",
+                    "Gerakan nasionalisme di India yang dipimpin oleh Mahatma Gandhi",
+                    "Munculnya golongan terpelajar dan kenangan akan kejayaan masa lampau (Sriwijaya dan Majapahit)",
+                    "Revolusi Nasional Tiongkok yang dipimpin oleh Dr. Sun Yat Sen",
+                    "Masuknya paham liberalisme dan demokrasi dari Eropa Barat"
+                ],
+                correct: 2,
+                explanation: "Munculnya golongan terpelajar, penderitaan akibat penjajahan, kenangan kejayaan masa lampau, dan perkembangan pers pribumi berasal dari dalam negeri (internal)."
+            },
+            {
+                indicator: "Indikator 3.2 • Faktor Eksternal (Jepang vs Rusia)",
+                question: "Kemenangan Jepang atas Rusia dalam perang tahun 1905 memberikan pengaruh psikologis yang sangat besar bagi lahirnya pergerakan nasional di Indonesia, yaitu...",
+                options: [
+                    "Jepang langsung mengirimkan bantuan senjata kepada organisasi Budi Utomo",
+                    "Meruntuhkan anggapan bahwa bangsa kulit putih (Eropa) tidak terkalahkan oleh bangsa Asia",
+                    "Rusia menyerahkan wilayah jajahannya di Asia Tenggara kepada Indonesia",
+                    "Mendorong pelajar Indonesia menuntut ilmu militer ke Tokyo",
+                    "Menjadikan bahasa Jepang sebagai bahasa pengantar di sekolah-sekolah Hindia Belanda"
+                ],
+                correct: 1,
+                explanation: "Kemenangan Jepang (bangsa Asia) atas Rusia (bangsa Eropa) membangkitkan rasa percaya diri bangsa-bangsa terjajah di Asia bahwa bangsa Barat bisa dikalahkan."
+            },
+            {
+                indicator: "Indikator 3.3 • Karakteristik Organisasi Radikal",
+                question: "Organisasi pergerakan nasional yang berhaluan radikal dan non-kooperatif memiliki ciri khas perjuangan berupa...",
+                options: [
+                    "Mengirimkan wakil-wakilnya untuk duduk di dalam dewan rakyat (Volksraad)",
+                    "Fokus pada bidang pendidikan dan pelestarian kebudayaan daerah saja",
+                    "Menolak bekerja sama dengan pemerintah kolonial Belanda dan tegas menuntut kemerdekaan penuh",
+                    "Meminta bantuan modal usaha kepada pemerintah Hindia Belanda",
+                    "Membatasi keanggotaannya hanya untuk golongan priayi Jawa dan Madura"
+                ],
+                correct: 2,
+                explanation: "Organisasi radikal/non-kooperatif (seperti Indische Partij, Perhimpunan Indonesia, dan PNI) menolak duduk di lembaga buatan Belanda dan menuntut kemerdekaan secara tegas."
+            },
+            {
+                indicator: "Indikator 3.3 • Masa Moderat / Kooperatif",
+                question: "Pada dekade 1930-an, banyak organisasi pergerakan nasional mengubah taktik perjuangannya menjadi moderat/kooperatif (bersedia duduk di Volksraad) seperti Parindra dan GAPI. Hal ini disebabkan oleh...",
+                options: [
+                    "Pemerintah Belanda sudah menjanjikan kemerdekaan penuh pada tahun 1940",
+                    "Sikap represif (tangan besi) Gubernur Jenderal de Jonge yang menangkap dan mengasingkan tokoh-tokoh radikal",
+                    "Seluruh rakyat Indonesia sudah merasa puas dengan kebijakan ekonomi Belanda",
+                    "Dukungan penuh dari tentara Jepang yang sudah mendarat di Pulau Jawa",
+                    "Bubarnya seluruh organisasi keagamaan di Hindia Belanda"
+                ],
+                correct: 1,
+                explanation: "Karena tekanan keras polisi rahasia Belanda (PID) dan pembuangan tokoh radikal (Sukarno, Hatta, Sjahrir), organisasi pergerakan mengubah taktik menjadi kooperatif agar tetap bisa berjuang secara legal."
+            },
+            {
+                indicator: "Indikator 3.4 • Budi Utomo (1908)",
+                question: "Tanggal berdirinya organisasi Budi Utomo pada 20 Mei 1908 diperingati sebagai Hari Kebangkitan Nasional karena...",
+                options: [
+                    "Budi Utomo merupakan partai politik pertama yang menuntut kemerdekaan penuh",
+                    "Budi Utomo menjadi pelopor organisasi pergerakan modern pertama di Indonesia yang terorganisasi secara rapi",
+                    "Budi Utomo berhasil mengusir Belanda dari Batavia melalui jalur diplomasi",
+                    "Seluruh anggotanya berasal dari kalangan petani dan buruh pabrik di seluruh Nusantara",
+                    "Budi Utomo didirikan oleh Ir. Sukarno bersama mahasiswa STOVIA"
+                ],
+                correct: 1,
+                explanation: "Budi Utomo (digagas dr. Wahidin Sudirohusodo dan didirikan dr. Sutomo dkk) menjadi tonggak awal perubahan perjuangan bangsa dari fisik kedaerahan menuju organisasi modern."
+            },
+            {
+                indicator: "Indikator 3.4 • Sarekat Islam",
+                question: "Pada awalnya, Sarekat Islam didirikan oleh H. Samanhudi di Solo pada tahun 1911 dengan nama Sarekat Dagang Islam (SDI). Tujuan awal pendirian organisasi ini adalah...",
+                options: [
+                    "Menandingi kekuasaan politik Partai Komunis Indonesia di Jawa Tengah",
+                    "Menghimpun dan melindungi para pedagang batik pribumi agar mampu bersaing menghadapi monopoli pedagang Tionghoa",
+                    "Mendirikan negara Islam di seluruh wilayah kepulauan Nusantara",
+                    "Mengirimkan pelajar muslim untuk menuntut ilmu agama ke Universitas Al-Azhar Mesir",
+                    "Membantu pemerintah Belanda mengumpulkan pajak perdagangan di pelabuhan"
+                ],
+                correct: 1,
+                explanation: "H. Samanhudi mendirikan SDI untuk memperkuat persatuan pedagang pribumi (khususnya batik) menghadapi dominasi pedagang Tionghoa yang mendapat hak istimewa dari Belanda."
+            },
+            {
+                indicator: "Indikator 3.4 • Indische Partij",
+                question: "Indische Partij yang didirikan oleh Tiga Serangkai pada tahun 1912 memiliki peran yang sangat penting dalam sejarah pergerakan nasional karena...",
+                options: [
+                    "Merupakan organisasi dagang pertama yang melindungi pengusaha batik pribumi",
+                    "Merupakan partai politik pertama di Hindia Belanda yang secara terang-terangan menanamkan paham nasionalisme Hindia dan menuntut kemerdekaan",
+                    "Berhasil menyatukan seluruh organisasi pemuda daerah dalam Kongres Pemuda II",
+                    "Didirikan oleh para mahasiswa Indonesia yang sedang menempuh pendidikan di Belanda",
+                    "Memiliki jumlah anggota terbanyak hingga mencapai jutaan orang di pedesaan"
+                ],
+                correct: 1,
+                explanation: "Indische Partij (Douwes Dekker, Cipto Mangunkusumo, Suwardi Suryaningrat) adalah organisasi pertama yang secara tegas berhaluan politik dan menuntut kemerdekaan."
+            },
+            {
+                indicator: "Indikator 3.4 • Tulisan 'Als ik eens Nederlander was'",
+                question: "Salah satu tokoh Tiga Serangkai, Suwardi Suryaningrat (Ki Hajar Dewantara), menulis artikel tajam berjudul 'Als ik eens Nederlander was' (Seandainya Aku Seorang Belanda) pada tahun 1913 yang berisi kritik terhadap...",
+                options: [
+                    "Pelaksanaan sistem tanam paksa di wilayah Jawa Barat",
+                    "Rencana pemerintah Belanda merayakan 100 tahun kemerdekaannya dari Prancis di negeri jajahan dengan memungut biaya dari rakyat pribumi",
+                    "Penangkapan Pangeran Diponegoro dalam perundingan di Magelang",
+                    "Pembubaran organisasi Budi Utomo oleh Gubernur Jenderal Idenburg",
+                    "Kewajiban berbahasa Belanda di sekolah-sekolah rakyat"
+                ],
+                correct: 1,
+                explanation: "Suwardi menyindir ketidakadilan Belanda yang ingin merayakan kemerdekaannya dari Prancis di tanah jajahan Indonesia dengan meminta sumbangan uang dari rakyat yang justru sedang mereka jajah."
+            },
+            {
+                indicator: "Indikator 3.4 • Perhimpunan Indonesia",
+                question: "Perhimpunan Indonesia (PI) di bawah kepemimpinan Mohammad Hatta memiliki jasa besar dalam perjuangan kemerdekaan, salah satunya adalah...",
+                options: [
+                    "Mendirikan sekolah Taman Siswa di Yogyakarta",
+                    "Mempopulerkan penggunaan istilah 'Indonesia' sebagai identitas nasional di forum internasional",
+                    "Memimpin perlawanan bersenjata melawan sekutu di Surabaya",
+                    "Menerbitkan surat kabar De Expres yang mengkritik perayaan kemerdekaan Belanda",
+                    "Mengubah Sarekat Dagang Islam menjadi partai politik massa"
+                ],
+                correct: 1,
+                explanation: "Perhimpunan Indonesia (PI) di Belanda secara aktif memperkenalkan nama 'Indonesia' (menggantikan Hindia Belanda) dalam berbagai kongres internasional di Eropa sebagai identitas bangsa yang merdeka."
+            },
+            {
+                indicator: "Indikator 3.4 • Asas Perjuangan Perhimpunan Indonesia",
+                question: "Dalam manifesto politiknya tahun 1925, Perhimpunan Indonesia menegaskan bahwa kemerdekaan Indonesia hanya dapat dicapai melalui kekuatan dan kemampuan bangsa Indonesia sendiri tanpa bergantung pada bantuan Belanda. Prinsip ini dikenal dengan istilah...",
+                options: ["Swadesi", "Self-help (Mandiri)", "Satyagraha", "Hartal", "Ahimsa"],
+                correct: 1,
+                explanation: "Asas Self-help menegaskan bahwa bangsa Indonesia harus mengandalkan kekuatan sendiri untuk mencapai kemerdekaan, bukan mengharapkan belas kasihan penjajah."
+            },
+            {
+                indicator: "Indikator 3.5 • Kongres Pemuda II",
+                question: "Kongres Pemuda II yang diselenggarakan pada tanggal 27–28 Oktober 1928 di Batavia dipimpin oleh seorang ketua yang berasal dari organisasi PPPI (Perhimpunan Pelajar-Pelajar Indonesia), yaitu...",
+                options: [
+                    "Muhammad Yamin",
+                    "Sugondo Djojopuspito",
+                    "Wage Rudolf Supratman",
+                    "Amir Sjarifuddin",
+                    "Joko Marsaid"
+                ],
+                correct: 1,
+                explanation: "Kongres Pemuda II diketuai oleh Sugondo Djojopuspito (PPPI), wakil ketua Joko Marsaid (Jong Java), dan sekretaris Muhammad Yamin (Jong Sumatranen Bond)."
+            },
+            {
+                indicator: "Indikator 3.5 • Makna Sumpah Pemuda 1928",
+                question: "Makna paling fundamental dari ikrar Sumpah Pemuda pada tanggal 28 Oktober 1928 sebagai tonggak integrasi nasional adalah...",
+                options: [
+                    "Berakhirnya seluruh bentuk penjajahan fisik Belanda di Nusantara",
+                    "Terbentuknya tentara nasional yang siap berperang secara gerilya",
+                    "Meleburnya identitas dan organisasi pemuda yang bersifat kedaerahan menjadi satu kesatuan bangsa, tanah air, dan bahasa Indonesia",
+                    "Diakuinya kedaulatan Republik Indonesia oleh Perserikatan Bangsa-Bangsa",
+                    "Dipilihnya Ir. Sukarno dan Drs. Mohammad Hatta sebagai Presiden dan Wakil Presiden"
+                ],
+                correct: 2,
+                explanation: "Sumpah Pemuda menjadi puncak kesadaran persatuan: menghilangkan sekat-sekat kesukuan/kedaerahan (Jong Java, Jong Sumatranen Bond, Jong Celebes, dll) menuju satu identitas kebangsaan Indonesia."
+            }
+        ];
+
+        let currentQuizIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null);
+
+        function renderNumberGrid() {
+            const grid = document.getElementById('quiz-number-grid');
+            grid.innerHTML = '';
+            quizData.forEach((item, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = idx + 1;
+                
+                let baseClass = "h-7 rounded-md text-xs font-bold transition flex items-center justify-center border ";
+                if (idx === currentQuizIndex) {
+                    baseClass += "ring-2 ring-amber-400 border-amber-400 bg-amber-500 text-zinc-950";
+                } else if (userAnswers[idx] !== null) {
+                    if (userAnswers[idx] === item.correct) {
+                        baseClass += "bg-emerald-500/20 border-emerald-500/50 text-emerald-300";
+                    } else {
+                        baseClass += "bg-rose-500/20 border-rose-500/50 text-rose-300";
+                    }
+                } else {
+                    baseClass += "bg-zinc-950 border-zinc-800 text-zinc-400 hover:bg-zinc-800";
+                }
+                
+                btn.className = baseClass;
+                btn.onclick = () => {
+                    currentQuizIndex = idx;
+                    loadQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function loadQuestion() {
+            const q = quizData[currentQuizIndex];
+            const prevUserAns = userAnswers[currentQuizIndex];
+            
+            document.getElementById('quiz-indicator-tag').textContent = q.indicator;
+            document.getElementById('quiz-progress-text').textContent = `Soal ${currentQuizIndex + 1} / ${quizData.length}`;
+            document.getElementById('quiz-progress-bar').style.width = `${((currentQuizIndex + 1) / quizData.length) * 100}%`;
+            document.getElementById('quiz-question').textContent = q.question;
+
+            const optionsContainer = document.getElementById('quiz-options');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn w-full text-left p-4 rounded-xl border border-zinc-800 bg-zinc-950/60 hover:border-amber-500/50 hover:bg-zinc-800/80 transition flex items-start gap-3 text-sm text-zinc-200 font-medium';
+                btn.onclick = () => selectAnswer(idx);
+                btn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-zinc-800 text-zinc-300 font-bold text-xs flex items-center justify-center shrink-0 mt-0.5">${letters[idx]}</span>
+                    <span class="leading-relaxed">${opt}</span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Jika soal ini sudah pernah dijawab sebelumnya, tampilkan kembali status & pembahasannya
+            if (prevUserAns !== null) {
+                applyAnswerUI(prevUserAns);
+            } else {
+                document.getElementById('quiz-explanation').classList.add('hidden');
+            }
+
+            // Update Prev & Next button states
+            document.getElementById('quiz-prev-btn').disabled = currentQuizIndex === 0;
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.querySelector('span').textContent = currentQuizIndex === quizData.length - 1 ? 'Lihat Hasil Akhir' : 'Soal Berikutnya';
+            
+            renderNumberGrid();
+        }
+
+        function selectAnswer(selectedIndex) {
+            if (userAnswers[currentQuizIndex] !== null) return;
+            userAnswers[currentQuizIndex] = selectedIndex;
+            applyAnswerUI(selectedIndex);
+            renderNumberGrid();
+        }
+
+        function applyAnswerUI(selectedIndex) {
+            const q = quizData[currentQuizIndex];
+            const buttons = document.querySelectorAll('.option-btn');
+            const isCorrect = selectedIndex === q.correct;
+
+            buttons.forEach((btn, idx) => {
+                btn.disabled = true;
+                btn.classList.remove('hover:border-amber-500/50', 'hover:bg-zinc-800/80');
+                const badge = btn.querySelector('span:first-child');
+
+                if (idx === q.correct) {
+                    btn.classList.remove('border-zinc-800', 'bg-zinc-950/60');
+                    btn.classList.add('border-emerald-500', 'bg-emerald-500/15', 'text-emerald-200');
+                    badge.classList.remove('bg-zinc-800', 'text-zinc-300');
+                    badge.classList.add('bg-emerald-500', 'text-zinc-950');
+                } else if (idx === selectedIndex && !isCorrect) {
+                    btn.classList.remove('border-zinc-800', 'bg-zinc-950/60');
+                    btn.classList.add('border-rose-500', 'bg-rose-500/15', 'text-rose-200');
+                    badge.classList.remove('bg-zinc-800', 'text-zinc-300');
+                    badge.classList.add('bg-rose-500', 'text-white');
+                } else {
+                    btn.classList.add('opacity-40');
+                }
+            });
+
+            // Show Explanation
+            const expBox = document.getElementById('quiz-explanation');
+            const expStatus = document.getElementById('explanation-status');
+            const expText = document.getElementById('explanation-text');
+
+            expBox.classList.remove('hidden', 'bg-emerald-500/10', 'border-emerald-500/30', 'bg-rose-500/10', 'border-rose-500/30');
+            if (isCorrect) {
+                expBox.classList.add('bg-emerald-500/10', 'border-emerald-500/30');
+                expStatus.innerHTML = `<i data-lucide="check-circle" class="w-4 h-4 text-emerald-400"></i> <span class="text-emerald-300">Jawabanmu Benar!</span>`;
+            } else {
+                expBox.classList.add('bg-rose-500/10', 'border-rose-500/30');
+                expStatus.innerHTML = `<i data-lucide="x-circle" class="w-4 h-4 text-rose-400"></i> <span class="text-rose-300">Kurang Tepat!</span>`;
+            }
+            expText.textContent = q.explanation;
+            lucide.createIcons();
+        }
+
+        function prevQuestion() {
+            if (currentQuizIndex > 0) {
+                currentQuizIndex--;
+                loadQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuizIndex < quizData.length - 1) {
+                currentQuizIndex++;
+                loadQuestion();
+            } else {
+                showResult();
+            }
+        }
+
+        function shuffleQuizQuestions() {
+            for (let i = quizData.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [quizData[i], quizData[j]] = [quizData[j], quizData[i]];
+            }
+            restartQuiz();
+        }
+
+        function showResult() {
+            document.getElementById('quiz-box').classList.add('hidden');
+            document.getElementById('quiz-number-grid').parentElement.classList.add('hidden');
+            document.getElementById('quiz-result').classList.remove('hidden');
+
+            let correctCount = 0;
+            quizData.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correct) correctCount++;
+            });
+
+            const finalScore = Math.round((correctCount / quizData.length) * 100);
+            document.getElementById('result-score').textContent = `${finalScore} / 100`;
+            document.getElementById('result-correct-count').textContent = `Benar ${correctCount} dari ${quizData.length} soal`;
+
+            const feedback = document.getElementById('result-feedback');
+            if (finalScore >= 85) {
+                feedback.textContent = "Luar biasa! Pemahamanmu sudah sangat matang untuk menghadapi ASAS Sejarah!";
+            } else if (finalScore >= 65) {
+                feedback.textContent = "Bagus! Coba ulangi bagian yang masih salah lewat Flashcards biar makin hafal di luar kepala.";
+            } else {
+                feedback.textContent = "Jangan menyerah! Baca kembali Peta Materi dan gunakan trik jembatan keledai sebelum tes ulang.";
+            }
+        }
+
+        function restartQuiz() {
+            currentQuizIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            document.getElementById('quiz-result').classList.add('hidden');
+            document.getElementById('quiz-box').classList.remove('hidden');
+            document.getElementById('quiz-number-grid').parentElement.classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Initialize first question on load
+        window.onload = function() {
+            loadQuestion();
+        };
+    </script>
+</body>
+</html>
