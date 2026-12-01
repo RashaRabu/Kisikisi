@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Master ASAS Sosiologi XI - Peta Konsep & 40 Soal</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .tab-active {
+            background-color: #4f46e5;
+            color: white !important;
+            box-shadow: 0 4px 14px 0 rgba(79, 70, 229, 0.39);
+        }
+        /* Animasi Flip Card */
+        .perspective { perspective: 1000px; }
+        .flip-inner {
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+        .flipped .flip-inner { transform: rotateY(180deg); }
+        .flip-front, .flip-back {
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+        }
+        .flip-back { transform: rotateY(180deg); }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .dark ::-webkit-scrollbar-thumb { background: #475569; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+    </style>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-200">
+
+    <!-- Navbar -->
+    <header class="bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 sticky top-0 z-30 shadow-sm transition-colors duration-200">
+        <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <div class="flex items-center justify-between w-full sm:w-auto">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center font-extrabold text-xl shadow-md">
+                        S11
+                    </div>
+                    <div>
+                        <h1 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg leading-tight">Sosiologi XI • ASAS Ganjil</h1>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Sesuai Kisi-Kisi TP 2026-2027 (No. 1 - 40)</p>
+                    </div>
+                </div>
+                <!-- Toggle Dark Mode (Mobile) -->
+                <button onclick="toggleDarkMode()" class="sm:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Ganti Tema">
+                    <span class="dark-icon">🌙</span>
+                </button>
+            </div>
+
+            <!-- Navigasi Mode & Toggle Dark Mode (Desktop) -->
+            <div class="flex items-center gap-2 w-full sm:w-auto">
+                <nav class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl flex-1 sm:flex-initial">
+                    <button onclick="switchTab('materi')" id="btn-materi" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold transition-all tab-active">
+                        🧠 Peta Hafalan
+                    </button>
+                    <button onclick="switchTab('flashcard')" id="btn-flashcard" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                        ⚡ Flashcard
+                    </button>
+                    <button onclick="switchTab('kuis')" id="btn-kuis" class="flex-1 sm:flex-initial px-4 py-2 rounded-lg text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition-all">
+                        📝 40 Latihan Soal
+                    </button>
+                </nav>
+                <button onclick="toggleDarkMode()" class="hidden sm:flex items-center justify-center p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-700 transition" title="Ganti Tema Gelap/Terang">
+                    <span class="dark-icon text-base">🌙</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 py-6">
+
+        <!-- ========================================== -->
+        <!-- TAB 1: MATERI RINGKAS & TRIK HAFAL CEPAT   -->
+        <!-- ========================================== -->
+        <section id="view-materi" class="space-y-6">
+            <div class="bg-gradient-to-r from-indigo-600 to-violet-600 rounded-2xl p-5 sm:p-6 text-white shadow-lg">
+                <h2 class="text-xl sm:text-2xl font-bold mb-1">Peta Konsep & Jembatan Keledai</h2>
+                <p class="text-indigo-100 text-sm">Dirancang urut persis berdasarkan 40 indikator kisi-kisi agar otakmu langsung konek saat melihat soal kasus!</p>
+                
+                <!-- Filter Bab -->
+                <div class="flex flex-wrap gap-2 mt-4">
+                    <button onclick="filterMateri('all')" class="filter-btn bg-white text-indigo-700 px-3 py-1.5 rounded-lg text-xs font-bold shadow-sm">Semua (No. 1-40)</button>
+                    <button onclick="filterMateri('bab1')" class="filter-btn bg-indigo-500/40 hover:bg-indigo-500/60 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Bab 1: Kelompok Sosial (No. 1-20)</button>
+                    <button onclick="filterMateri('bab2')" class="filter-btn bg-indigo-500/40 hover:bg-indigo-500/60 text-white px-3 py-1.5 rounded-lg text-xs font-semibold">Bab 2: Masalah Sosial (No. 21-40)</button>
+                </div>
+            </div>
+
+            <!-- Container Kartu Materi -->
+            <div id="materi-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Diisi oleh JS -->
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 2: FLASHCARD AKTIF (UJI INGATAN CEPAT) -->
+        <!-- ========================================== -->
+        <section id="view-flashcard" class="hidden max-w-xl mx-auto space-y-5 py-4">
+            <div class="text-center">
+                <span class="inline-block px-3 py-1 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300 rounded-full text-xs font-bold mb-2">Active Recall Mode</span>
+                <h2 class="text-xl font-bold text-slate-900 dark:text-white">Tebak Konsep Kisi-Kisi</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400">Klik kartu untuk membalik dan melihat kata kunci jawabannya.</p>
+            </div>
+
+            <!-- Progress Flashcard -->
+            <div class="flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400 px-1">
+                <span id="fc-counter">Kartu 1 / 20</span>
+                <span id="fc-bab" class="text-indigo-600 dark:text-indigo-400">Bab 1: Kelompok Sosial</span>
+            </div>
+
+            <!-- Kartu Flip -->
+            <div id="flashcard-box" onclick="flipCard()" class="perspective cursor-pointer h-72 sm:h-80 w-full select-none">
+                <div class="flip-inner relative w-full h-full">
+                    <!-- Depan -->
+                    <div class="flip-front absolute inset-0 bg-white dark:bg-slate-900 border-2 border-indigo-100 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-md flex flex-col items-center justify-center text-center">
+                        <span id="fc-badge" class="px-3 py-1 bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 rounded-lg text-xs font-bold mb-4">Kisi-Kisi No. 1</span>
+                        <h3 id="fc-front-text" class="text-lg sm:text-xl font-bold text-slate-800 dark:text-slate-100 leading-snug">Pertanyaan...</h3>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 mt-6 flex items-center gap-1">👆 Ketuk kartu untuk lihat jawaban</p>
+                    </div>
+                    <!-- Belakang -->
+                    <div class="flip-back absolute inset-0 bg-indigo-600 dark:bg-indigo-700 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col items-center justify-center text-center">
+                        <span class="px-3 py-1 bg-white/20 rounded-lg text-xs font-bold mb-3">💡 Kunci Ingatan</span>
+                        <p id="fc-back-text" class="text-base sm:text-lg font-semibold leading-relaxed">Jawaban...</p>
+                        <div id="fc-trick" class="mt-4 bg-indigo-800/60 dark:bg-indigo-950/60 px-4 py-2 rounded-xl text-xs text-indigo-100">Trik hafal...</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tombol Kontrol Flashcard -->
+            <div class="flex items-center justify-between gap-3 pt-2">
+                <button onclick="prevCard()" class="flex-1 py-3 px-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-xl font-semibold text-sm text-slate-700 dark:text-slate-200 shadow-sm transition">
+                    ← Sebelumnya
+                </button>
+                <button onclick="shuffleCards()" class="py-3 px-4 bg-amber-100 dark:bg-amber-900/40 hover:bg-amber-200 dark:hover:bg-amber-900/60 text-amber-800 dark:text-amber-300 rounded-xl font-semibold text-sm transition" title="Acak Kartu">
+                    🔀 Acak
+                </button>
+                <button onclick="nextCard()" class="flex-1 py-3 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl font-semibold text-sm shadow-sm transition">
+                    Selanjutnya →
+                </button>
+            </div>
+        </section>
+
+        <!-- ========================================== -->
+        <!-- TAB 3: SIMULASI 40 SOAL SESUAI KISI-KISI   -->
+        <!-- ========================================== -->
+        <section id="view-kuis" class="hidden space-y-5">
+            <!-- Header Skor & Navigasi Nomor -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div>
+                    <h2 class="font-bold text-slate-900 dark:text-white text-lg">Latihan Soal ASAS (40 Nomor)</h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Nomor soal 1–40 berurutan persis dengan nomor kisi-kisi!</p>
+                </div>
+                <div class="flex items-center gap-3 w-full sm:w-auto justify-between sm:justify-end">
+                    <div class="bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/60 px-3.5 py-2 rounded-xl text-center">
+                        <span class="text-[11px] text-emerald-600 dark:text-emerald-400 font-bold block uppercase">Benar</span>
+                        <span id="score-correct" class="text-lg font-extrabold text-emerald-700 dark:text-emerald-300">0</span>
+                    </div>
+                    <div class="bg-rose-50 dark:bg-rose-950/60 border border-rose-200 dark:border-rose-800/60 px-3.5 py-2 rounded-xl text-center">
+                        <span class="text-[11px] text-rose-600 dark:text-rose-400 font-bold block uppercase">Salah</span>
+                        <span id="score-wrong" class="text-lg font-extrabold text-rose-700 dark:text-rose-300">0</span>
+                    </div>
+                    <div class="bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800/60 px-3.5 py-2 rounded-xl text-center">
+                        <span class="text-[11px] text-indigo-600 dark:text-indigo-400 font-bold block uppercase">Nilai</span>
+                        <span id="score-final" class="text-lg font-extrabold text-indigo-700 dark:text-indigo-300">0</span>
+                    </div>
+                    <button onclick="resetQuiz()" class="p-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-xs font-semibold transition" title="Ulangi Semua Soal">
+                        🔄 Reset
+                    </button>
+                </div>
+            </div>
+
+            <!-- Grid Navigasi 40 Nomor -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl p-4 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold text-slate-600 dark:text-slate-300">Pilih Nomor Soal (Sesuai No. Kisi-Kisi):</span>
+                    <span id="quiz-progress-text" class="text-xs font-semibold text-indigo-600 dark:text-indigo-400">Terjawab: 0/40</span>
+                </div>
+                <div id="question-nav-grid" class="grid grid-cols-8 sm:grid-cols-10 md:grid-cols-20 gap-1.5">
+                    <!-- Tombol 1-40 diisi JS -->
+                </div>
+            </div>
+
+            <!-- Kartu Soal Aktif -->
+            <div id="quiz-card" class="bg-white dark:bg-slate-900 rounded-2xl p-5 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-md space-y-5">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 dark:border-slate-800 pb-3">
+                    <span id="q-number-badge" class="px-3 py-1 bg-indigo-600 text-white rounded-lg text-xs font-bold">Soal No. 1</span>
+                    <span id="q-kisi-badge" class="px-3 py-1 bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 rounded-lg text-xs font-medium">Indikator: Pengertian & ciri kelompok sosial</span>
+                </div>
+
+                <!-- Teks Soal -->
+                <p id="q-text" class="text-slate-800 dark:text-slate-100 text-base sm:text-lg font-medium leading-relaxed whitespace-pre-line">
+                    Memuat soal...
+                </p>
+
+                <!-- Pilihan Jawaban -->
+                <div id="q-options" class="space-y-2.5">
+                    <!-- Opsi A-E diisi JS -->
+                </div>
+
+                <!-- Kotak Pembahasan (Muncul setelah dijawab) -->
+                <div id="q-explanation" class="hidden rounded-xl p-4 border text-sm leading-relaxed">
+                    <!-- Diisi JS -->
+                </div>
+
+                <!-- Navigasi Prev / Next Soal -->
+                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <button onclick="prevQuestion()" id="btn-prev-q" class="px-4 py-2.5 bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 rounded-xl text-sm font-semibold transition disabled:opacity-40">
+                        ← Soal Sebelumnya
+                    </button>
+                    <button onclick="nextQuestion()" id="btn-next-q" class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-sm font-semibold shadow-sm transition">
+                        Soal Berikutnya →
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-4 text-center text-xs text-slate-400 dark:text-slate-500 mt-8 transition-colors duration-200">
+        Semangat ASAS Sosiologi Kelas XI! Kuasai kata kunci, taklukkan 40 soalnya.
+    </footer>
+
+    <script>
+        // ==========================================
+        // DATA 1: MATERI HAFALAN CEPAT (URUT KISI-KISI)
+        // ==========================================
+        const materiData = [
+            {
+                bab: 'bab1',
+                no: 'No. 1, 3, 5, 6',
+                title: 'Konsep Dasar & Syarat Kelompok Sosial',
+                summary: [
+                    '<b>No. 1 Ciri Kelompok Sosial:</b> Ada kesatuan nyata, interaksi timbal balik, struktur/peran, serta norma yang mengikat.',
+                    '<b>No. 3 Naluri Manusia:</b> <i>Gregariousness</i> = naluri manusia untuk selalu hidup bersama/berkelompok (<i>Zoon Politicon</i>).',
+                    '<b>No. 5 Syarat (Soerjono Soekanto):</b> Sadar bagian dari kelompok, ada hubungan timbal balik, ada faktor pengikat (nasib/tujuan sama), berstruktur, bersistem.',
+                    '<b>No. 6 Kriteria Robert K. Merton:</b> (1) Pola interaksi teratur, (2) Pihak berinteraksi mendefinisikan dirinya sebagai anggota, (3) Didefinisikan oleh orang lain sebagai anggota.'
+                ],
+                trick: '💡 Trik Hafal: "GREGA" = Gerombolan (Naluri berkumpul). MERTON = 3 Syarat (Interaksi + Ngaku anggota + Diakui orang lain).'
+            },
+            {
+                bab: 'bab1',
+                no: 'No. 2 & 4',
+                title: 'Faktor Pembentuk Kelompok Sosial',
+                summary: [
+                    '<b>1. Genealogi (Keturunan/Darah):</b> Contoh: Marga Batak, trah keraton, keluarga besar.',
+                    '<b>2. Geografis (Kedekatan Tempat Tinggal):</b> Contoh: RT/RW, paguyuban warga desa, ikatan mahasiswa daerah.',
+                    '<b>3. Kepentingan Sama (Interest):</b> Contoh: Komunitas hobi sepeda, serikat buruh, asosiasi pedagang.',
+                    '<b>4. Asal Daerah/Budaya Sama:</b> Contoh: Ikatan Keluarga Minang di perantauan.'
+                ],
+                trick: '💡 Trik Hafal: "DARAH - TEMPAT - MINAT". Cek di kasus soal: mereka kumpul karena sedarah, tetanggaan, atau satu hobi/tujuan?'
+            },
+            {
+                bab: 'bab1',
+                no: 'No. 7, 8, 10, 13, 14, 15, 16',
+                title: 'Bentuk-Bentuk Kelompok Sosial',
+                summary: [
+                    '<b>No. 7 Aturan Keanggotaan:</b> <i>Formal</i> (punya AD/ART & struktur resmi, misal: OSIS) vs <i>Informal</i> (tanpa aturan tertulis, misal: geng main).',
+                    '<b>No. 8 & 13 Hubungan Kekerabatan:</b> <i>Kelompok Primer</i> (Cooley: intim, tatap muka, hangat, misal keluarga inti) & <i>Paguyuban karena darah (Gemeinschaft by blood)</i>.',
+                    '<b>No. 10 Masyarakat Desa (Ferdinand Tonnies):</b> <i>Gemeinschaft (Paguyuban)</i> = ikatan batin murni, alami, kekeluargaan (desa) vs <i>Gesellschaft (Patembayan)</i> = ikatan pamrih, kontrak, sementara (kota/perusahaan).',
+                    '<b>No. 14 & 16 Kesukarelaan & Kepedulian:</b> <i>Kelompok Volunter (Sukarela)</i> = dibentuk atas kesadaran sendiri demi kepentingan umum tanpa pamrih (misal: relawan lingkungan).',
+                    '<b>No. 15 Profesi/Pekerjaan:</b> <i>Kelompok Okupasional</i> = wadah profesi sejenis yang punya kode etik (misal: IDI untuk dokter, PGRI untuk guru).'
+                ],
+                trick: '💡 Trik Hafal: DESA = Paguyuban (Guyub/Batin). KOTA = Patembayan (Kontrak). DOKTER/GURU = Okupasional. RELAWAN = Volunter.'
+            },
+            {
+                bab: 'bab1',
+                no: 'No. 9, 11, 12, 17',
+                title: 'Kepemimpinan, Jaringan & Pengaruh Kelompok',
+                summary: [
+                    '<b>No. 9 Jenis Kepemimpinan:</b> <i>Otoriter</i> (keputusan mutlak di pemimpin), <i>Demokratis</i> (musyawarah/partisipatif), <i>Laissez-Faire</i> (bebas/lepas tangan).',
+                    '<b>No. 11 Peran Utama Pemimpin:</b> Mengoordinasikan anggota, mengambil keputusan strategis, dan menjaga keutuhan demi mencapai tujuan kelompok.',
+                    '<b>No. 12 Jaringan Sosial:</b> Jembatan penyebaran informasi cepat, peluang kerja, dan modal sosial antarindividu/kelompok.',
+                    '<b>No. 17 Pengaruh Kelompok (Konformitas):</b> Individu mengubah perilaku/gaya hidup mengikuti tren teman sebaya agar diterima dan tidak dikucilkan.'
+                ],
+                trick: '💡 Trik Hafal: Ikut-ikutan gaya teman biar gak dikucilkan = KONFORMITAS.'
+            },
+            {
+                bab: 'bab1',
+                no: 'No. 18, 19, 20',
+                title: 'Kelompok Semu (Kerumunan, Publik, Massa)',
+                summary: [
+                    '<b>Ciri Umum Kelompok Semu:</b> Sementara, tidak terorganisir, tidak ada interaksi mendalam, tidak ada kesadaran kelompok.',
+                    '<b>1. Kerumunan (Crowd) - No. 18 & 19:</b> Berkumpul secara fisik di satu tempat & sementara. Contoh No. 19: Penonton bioskop = <i>Planned Expressive Group</i> atau <i>Spectator Crowd</i> (kerumunan penonton yang punya fokus perhatian sama tapi tidak berinteraksi satu sama lain).',
+                    '<b>2. Publik - No. 20:</b> Tidak berkumpul fisik, terhubung lewat media (TV, medsos, berita), punya perhatian pada isu/ajakan tertentu (misal: netizen viral).',
+                    '<b>3. Massa:</b> Mirip kerumunan tapi lebih terencana/digerakkan (misal: demonstran, penonton konser besar).'
+                ],
+                trick: '💡 Trik Hafal: Kumpul FISIK = Kerumunan. Kumpul di MEDSOS/ONLINE = Publik.'
+            },
+            {
+                bab: 'bab2',
+                no: 'No. 21, 22, 27, 28',
+                title: 'Pengertian & Faktor Masalah Sosial',
+                summary: [
+                    '<b>No. 21 Pengertian:</b> Kondisi yang tidak diinginkan masyarakat karena bertentangan dengan nilai & norma yang berlaku, sehingga butuh pemecahan kolektif.',
+                    '<b>No. 22, 27, 28 Faktor Penyebab (Soerjono Soekanto):</b><br>• <i>Ekonomi:</i> Kemiskinan, pengangguran.<br>• <i>Biologis:</i> Penyakit menular, gangguan fisik.<br>• <i>Psikologis:</i> Stres, depresi, trauma, lemahnya kontrol emosi pelaku perundungan/bullying (No. 27).<br>• <i>Kebudayaan:</i> Kenakalan remaja, konflik norma, gegar budaya.'
+                ],
+                trick: '💡 Trik Hafal 4 Faktor Soekanto: "EKO - BIO - PSIKO - BUDAYA". Bullying muncul dari masalah kejiwaan/trauma pelaku = PSIKOLOGIS.'
+            },
+            {
+                bab: 'bab2',
+                no: 'No. 23, 24, 25, 26',
+                title: '4 Teori Masalah Sosial (Wajib Hafal!)',
+                summary: [
+                    '<b>No. 23 Teori Konflik (Karl Marx):</b> Masalah sosial akibat ketimpangan kelas sosial (pemilik modal vs buruh/rakyat kecil), sehingga akses pendidikan/kerja tidak merata (putus sekolah & pengangguran).',
+                    '<b>No. 24 Teori Fungsionalis:</b> Masyarakat ibarat tubuh; jika satu lembaga gagal menjalankan fungsinya (misal: koordinasi pemerintah lamban saat bencana), sistem masyarakat terganggu.',
+                    '<b>No. 25 Teori Interaksionisme Simbolik (Differential Association):</b> Perilaku menyimpang (tawuran remaja) dipelajari melalui pergaulan intensif dengan kelompok sebaya yang menyimpang.',
+                    '<b>No. 26 Teori Anomie / Ketegangan (Robert K. Merton):</b> Ketidaksesuaian antara <i>tujuan budaya</i> (ingin kaya/sukses) dengan <i>cara yang sah</i> (kerja halal), sehingga pejabat memilih jalan pintas <b>korupsi</b> (<i>Innovation</i>).'
+                ],
+                trick: '💡 Trik Hafal:<br>• Lembaga gagal fungsi = FUNGSIONALIS.<br>• Ketimpangan kaya-miskin = KONFLIK.<br>• Ketularan pergaulan tawuran = INTERAKSIONISME.<br>• Tujuan kaya tapi cara haram (korupsi) = ANOMIE / MERTON.'
+            },
+            {
+                bab: 'bab2',
+                no: 'No. 29 - 40',
+                title: 'Bentuk Masalah Sosial, Dampak & Solusi',
+                summary: [
+                    '<b>No. 29 Ketidakadilan Gender:</b> Diskriminasi promosi jabatan antara laki-laki dan perempuan (<i>glass ceiling</i>).',
+                    '<b>No. 30 & 37 Kesenjangan Sosial:</b> Ketidakmerataan akses pendidikan/kesehatan di daerah 3T akibat pembangunan yang terpusat.',
+                    '<b>No. 31 & 36 Kemiskinan:</b><br>• <i>Absolut:</i> Tidak mampu penuhi kebutuhan dasar minimum.<br>• <i>Relatif:</i> Perbandingan ketimpangan kesejahteraan antarwarga di lingkungan yang sama (No. 36).<br>• <i>Struktural:</i> Akibat kebijakan/sistem yang tidak adil (No. 31).',
+                    '<b>No. 32, 33, 35 Kriminalitas:</b> Melanggar hukum & meresahkan (No. 32); dipicu tekanan ekonomi/kemiskinan (No. 33); <i>White Collar Crime</i> = kejahatan kerah putih/pejabat/pengusaha seperti korupsi proyek (No. 34 & 35).',
+                    '<b>No. 38, 39, 40 Dampak & Upaya:</b> Pencemaran sungai diatasi dengan IPAL & sanksi tegas (No. 38); Media massa picu konsumerisme/hoaks/perilaku imitasi negatif (No. 39); Pemerintah atasi pengangguran lewat pelatihan vokasi, UMKM, & padat karya (No. 40).'
+                ],
+                trick: '💡 Trik Hafal: Korupsi pejabat = White Collar Crime. Miskin dibanding tetangga = Relatif. Miskin karena sistem = Struktural.'
+            }
+        ];
+
+        // ==========================================
+        // DATA 2: FLASHCARD (20 KARTU INTI)
+        // ==========================================
+        const flashcardData = [
+            { no: 'Kisi-Kisi No. 3', bab: 'Bab 1: Kelompok Sosial', front: 'Apa istilah sosiologis untuk naluri manusia yang selalu ingin hidup berkelompok?', back: 'Gregariousness', trick: 'Ingat kata "Grega" = Gerombolan bersama.' },
+            { no: 'Kisi-Kisi No. 6', bab: 'Bab 1: Kelompok Sosial', front: 'Sebutkan 3 kriteria kelompok sosial menurut Robert K. Merton!', back: '1. Pola interaksi teratur\n2. Mengaku diri sebagai anggota\n3. Diakui oleh orang lain sebagai anggota', trick: 'Rumus: Interaksi + Ngaku + Diakui.' },
+            { no: 'Kisi-Kisi No. 7', bab: 'Bab 1: Kelompok Sosial', front: 'OSIS memiliki AD/ART, struktur pengurus, dan aturan tertulis. Termasuk kelompok apa?', back: 'Kelompok Formal', trick: 'Ada aturan tertulis/resmi = Formal.' },
+            { no: 'Kisi-Kisi No. 10', bab: 'Bab 1: Kelompok Sosial', front: 'Menurut Ferdinand Tonnies, masyarakat desa yang ikatan batinnya murni & kekeluargaan disebut...', back: 'Gemeinschaft (Paguyuban)', trick: 'Desa itu Guyub = Paguyuban. Kota itu Patembayan.' },
+            { no: 'Kisi-Kisi No. 15', bab: 'Bab 1: Kelompok Sosial', front: 'Ikatan Dokter Indonesia (IDI) dan PGRI adalah contoh kelompok berdasarkan profesi yang disebut...', back: 'Kelompok Okupasional', trick: 'Occupation = Pekerjaan/Profesi.' },
+            { no: 'Kisi-Kisi No. 16', bab: 'Bab 1: Kelompok Sosial', front: 'Komunitas pecinta lingkungan yang anggotanya bergabung secara sukarela tanpa paksaan disebut...', back: 'Kelompok Volunter', trick: 'Volunteer = Relawan / Sukarela.' },
+            { no: 'Kisi-Kisi No. 17', bab: 'Bab 1: Kelompok Sosial', front: 'Remaja mengubah gaya berpakaian mengikuti geng pertemanannya agar diterima disebut...', back: 'Konformitas', trick: 'Menyesuaikan diri dengan norma kelompok = Konformitas.' },
+            { no: 'Kisi-Kisi No. 19', bab: 'Bab 1: Kelompok Sosial', front: 'Penonton di dalam gedung bioskop termasuk kelompok semu jenis...', back: 'Kerumunan Penonton (Spectator Crowd)', trick: 'Kumpul fisik sementara + fokus pada satu tontonan.' },
+            { no: 'Kisi-Kisi No. 20', bab: 'Bab 1: Kelompok Sosial', front: 'Warganet yang merespons kampanye viral di media sosial tanpa bertemu fisik disebut...', back: 'Publik', trick: 'Tidak tatap muka, dihubungkan media massa/internet = Publik.' },
+            { no: 'Kisi-Kisi No. 22', bab: 'Bab 2: Masalah Sosial', front: 'Sebutkan 4 faktor penyebab masalah sosial menurut Soerjono Soekanto!', back: 'Faktor Ekonomis, Biologis, Psikologis, dan Kebudayaan', trick: 'Singkat: EKO - BIO - PSIKO - BUDAYA.' },
+            { no: 'Kisi-Kisi No. 23', bab: 'Bab 2: Masalah Sosial', front: 'Teori yang melihat putus sekolah & pengangguran akibat ketimpangan struktur kelas masyarakat adalah...', back: 'Teori Konflik', trick: 'Ada ketimpangan akses kaya vs miskin = Teori Konflik.' },
+            { no: 'Kisi-Kisi No. 24', bab: 'Bab 2: Masalah Sosial', front: 'Ketidakefektifan koordinasi lembaga pemerintah saat bencana dianalisis menggunakan teori...', back: 'Teori Fungsionalis', trick: 'Lembaga gagal menjalankan fungsinya = Fungsionalis.' },
+            { no: 'Kisi-Kisi No. 25', bab: 'Bab 2: Masalah Sosial', front: 'Remaja ikut tawuran karena bergaul intens dengan kelompok menyimpang sesuai teori...', back: 'Teori Interaksionisme Simbolik (Differential Association)', trick: 'Penyimpangan dipelajari lewat interaksi pergaulan.' },
+            { no: 'Kisi-Kisi No. 26', bab: 'Bab 2: Masalah Sosial', front: 'Pejabat melakukan korupsi karena ingin kaya cepat tanpa cara yang sah. Teori apakah ini?', back: 'Teori Anomie / Ketegangan (Robert K. Merton)', trick: 'Tujuan budaya (kaya) vs cara terlarang (korupsi) = Anomie.' },
+            { no: 'Kisi-Kisi No. 27', bab: 'Bab 2: Masalah Sosial', front: 'Pelaku perundungan (bullying) bertindak agresif karena trauma masa lalu & gangguan emosi. Faktor apa ini?', back: 'Faktor Psikologis', trick: 'Berkaitan dengan kondisi kejiwaan/mental individu.' },
+            { no: 'Kisi-Kisi No. 29', bab: 'Bab 2: Masalah Sosial', front: 'Perempuan sulit mendapat promosi jabatan tinggi dibanding laki-laki disebut masalah...', back: 'Ketidakadilan Gender (Diskriminasi Gender)', trick: 'Pembedaan hak/kesempatan berdasarkan jenis kelamin.' },
+            { no: 'Kisi-Kisi No. 34', bab: 'Bab 2: Masalah Sosial', front: 'Penggelembungan anggaran (mark up) proyek pembangunan oleh pejabat termasuk jenis kejahatan...', back: 'White Collar Crime (Kejahatan Kerah Putih)', trick: 'Dilakukan orang berstatus tinggi/pejabat berdasi.' },
+            { no: 'Kisi-Kisi No. 36', bab: 'Bab 2: Masalah Sosial', front: 'Seseorang merasa miskin karena membandingkan penghasilannya dengan warga elite di sekitarnya disebut...', back: 'Kemiskinan Relatif', trick: 'Relatif = Bergantung perbandingan dengan lingkungan sekitar.' },
+            { no: 'Kisi-Kisi No. 38', bab: 'Bab 2: Masalah Sosial', front: 'Solusi tepat mengatasi pencemaran sungai akibat limbah usaha rumahan adalah...', back: 'Pembangunan IPAL komunal, edukasi, dan penegakan sanksi', trick: 'IPAL = Instalasi Pengolahan Air Limbah.' },
+            { no: 'Kisi-Kisi No. 40', bab: 'Bab 2: Masalah Sosial', front: 'Upaya berkelanjutan pemerintah mengatasi pengangguran usia produktif adalah...', back: 'Pelatihan vokasi/keterampilan kerja dan bantuan modal UMKM', trick: 'Beri kail (skill & modal), bukan sekadar ikan.' }
+        ];
+
+        // ==========================================
+        // DATA 3: 40 SOAL LATIHAN (1-40 PERSIS KISI-KISI)
+        // ==========================================
+        const quizData = [
+            {
+                no: 1,
+                indikator: "Pengertian dan ciri kelompok sosial",
+                question: "Perhatikan pernyataan berikut:\n1) Memiliki kesadaran sebagai bagian dari kelompok yang bersangkutan\n2) Berkumpul secara tidak sengaja di halte bus\n3) Terdapat hubungan timbal balik antaranggota\n4) Memiliki struktur, kaidah, dan pola perilaku yang sama\n5) Tidak memiliki tujuan bersama yang jelas\n\nCiri-ciri utama terbentuknya kelompok sosial ditunjukkan oleh nomor...",
+                options: ["1, 2, dan 3", "1, 3, dan 4", "2, 3, dan 5", "2, 4, dan 5", "3, 4, dan 5"],
+                answer: 1,
+                explanation: "Kelompok sosial sejati memiliki kesadaran keanggotaan (1), interaksi timbal balik (3), serta struktur dan norma yang mengikat (4). Nomor 2 adalah kerumunan (kelompok semu)."
+            },
+            {
+                no: 2,
+                indikator: "Faktor pembentuk kelompok sosial",
+                question: "Manusia pada dasarnya memiliki keterbatasan fisik dan kemampuan untuk memenuhi kebutuhan hidupnya secara mandiri di alam. Hal ini mendorong manusia membentuk kelompok sosial karena faktor...",
+                options: ["Kesamaan ideologi politik", "Dorongan mempertahankan hidup dan efisiensi kerja", "Persaingan antarwilayah geografis", "Keinginan untuk mendominasi kelompok lain", "Perbedaan latar belakang kebudayaan"],
+                answer: 1,
+                explanation: "Salah satu faktor utama pendorong terbentuknya kelompok sosial adalah dorongan untuk mempertahankan hidup serta meningkatkan efektivitas dan efisiensi kerja melalui kerja sama."
+            },
+            {
+                no: 3,
+                indikator: "Hakikat manusia sebagai makhluk sosial",
+                question: "Sejak lahir, manusia memiliki naluri alami untuk selalu hidup bersama dan berinteraksi dengan orang lain dalam suatu ikatan sosial. Dalam sosiologi, naluri dasar manusia untuk hidup berkelompok ini disebut...",
+                options: ["Etnosentrisme", "Gregariousness", "Primordialisme", "Konsolidasi", "Asimilasi"],
+                answer: 1,
+                explanation: "Gregariousness adalah naluri alamiah manusia untuk selalu hidup bersama dengan manusia lainnya (sejalan dengan konsep Zoon Politicon)."
+            },
+            {
+                no: 4,
+                indikator: "Faktor pembentuk kelompok sosial (Kasus)",
+                question: "Para perantau asal Sumatera Barat yang bekerja di Jakarta membentuk 'Ikatan Keluarga Minang (IKM)' untuk saling membantu dalam acara adat maupun musibah. Faktor utama pembentuk kelompok sosial pada kasus tersebut adalah...",
+                options: ["Kesamaan kepentingan ekonomi", "Kesamaan asal daerah dan ikatan budaya", "Kedekatan geografis tempat kerja", "Kesamaan profesi dan keahlian", "Ikatan perkawinan campuran"],
+                answer: 1,
+                explanation: "Ikatan Keluarga Minang di perantauan terbentuk karena kesamaan asal daerah (genealogis/teritorial asal) serta kesamaan latar belakang budaya/adat."
+            },
+            {
+                no: 5,
+                indikator: "Syarat terbentuknya kelompok sosial",
+                question: "Rani baru saja diterima sebagai anggota ekstrakurikuler PMR di sekolahnya. Ia mulai aktif mengikuti latihan rutin setiap Sabtu, mematuhi tata tertib PMR, dan saling berkoordinasi dengan pengurus lain saat kegiatan bakti sosial. Ilustrasi tersebut memenuhi syarat terbentuknya kelompok sosial menurut Soerjono Soekanto, yaitu...",
+                options: ["Adanya persaingan antaranggota untuk menjadi ketua", "Terdapat hubungan timbal balik serta bersistem dan berproses", "Anggota berasal dari keturunan darah yang sama", "Tidak memiliki aturan tertulis yang mengikat", "Bersifat sementara hingga kegiatan selesai"],
+                answer: 1,
+                explanation: "Menurut Soerjono Soekanto, syarat kelompok sosial meliputi kesadaran anggota, hubungan timbal balik (koordinasi), faktor pengikat, berstruktur, serta bersistem dan berproses (latihan rutin & tata tertib)."
+            },
+            {
+                no: 6,
+                indikator: "Kriteria kelompok sosial menurut Robert K. Merton",
+                question: "Dika rutin mengikuti rapat mingguan karang taruna, ia merasa dirinya bagian dari pemuda desa tersebut, dan warga sekitar pun mengenalnya sebagai pengurus karang taruna. Kasus ini memenuhi kriteria kelompok sosial menurut Robert K. Merton, yaitu...",
+                options: ["Memiliki anggaran dasar yang disahkan notaris", "Pola interaksi teratur, mendefinisikan diri sebagai anggota, dan didefinisikan orang lain sebagai anggota", "Terbentuk atas dasar paksaan dari pemerintah desa", "Memiliki jumlah anggota lebih dari seratus orang", "Hanya berinteraksi melalui media digital"],
+                answer: 1,
+                explanation: "Robert K. Merton menetapkan 3 kriteria kelompok sosial: (1) memiliki pola interaksi yang teratur, (2) pihak yang berinteraksi mendefinisikan dirinya sebagai anggota, dan (3) orang lain mendefinisikan mereka sebagai anggota."
+            },
+            {
+                no: 7,
+                indikator: "Bentuk kelompok sosial berdasarkan aturan keanggotaan",
+                question: "Organisasi Siswa Intra Sekolah (OSIS) memiliki Anggaran Dasar dan Anggaran Rumah Tangga (AD/ART), struktur kepengurusan yang jelas, serta surat keputusan resmi dari kepala sekolah. Berdasarkan aturan keanggotaannya, OSIS diklasifikasikan sebagai...",
+                options: ["Kelompok informal", "Kelompok formal", "Kelompok sekunder", "Kelompok referensi", "Kelompok okupasional"],
+                answer: 1,
+                explanation: "Kelompok formal adalah kelompok yang memiliki peraturan tegas, tertulis (AD/ART), dan sengaja diciptakan untuk mengatur hubungan antaranggota."
+            },
+            {
+                no: 8,
+                indikator: "Bentuk kelompok sosial (Hubungan keluarga)",
+                question: "Di dalam sebuah keluarga inti, hubungan antara ayah, ibu, dan anak berlangsung secara tatap muka, penuh kasih sayang, saling mengenal secara mendalam, dan bersifat langgeng. Berdasarkan erat tidaknya ikatan sosial, keluarga inti termasuk...",
+                options: ["Kelompok sekunder", "Kelompok primer (Primary Group)", "Kelompok patembayan", "Kelompok publik", "Kelompok volunter"],
+                answer: 1,
+                explanation: "Menurut Charles H. Cooley, kelompok primer ditandai dengan hubungan tatap muka yang intim, hangat, personal, dan kerja sama yang erat, seperti keluarga inti."
+            },
+            {
+                no: 9,
+                indikator: "Kepemimpinan dalam kelompok sosial",
+                question: "Dalam rapat persiapan pentas seni, ketua panitia selalu membuka ruang diskusi, menampung aspirasi dari setiap divisi, dan mengambil keputusan akhir berdasarkan hasil musyawarah mufakat. Jenis kepemimpinan yang diterapkan ketua panitia tersebut adalah...",
+                options: ["Otoriter", "Demokratis", "Laissez-faire", "Karismatik", "Paternalistik"],
+                answer: 1,
+                explanation: "Kepemimpinan demokratis ditandai dengan partisipasi aktif anggota, komunikasi dua arah, dan pengambilan keputusan melalui musyawarah."
+            },
+            {
+                no: 10,
+                indikator: "Bentuk kelompok sosial masyarakat desa menurut ahli",
+                question: "Kehidupan masyarakat di Desa Sukamaju masih sangat menjunjung tinggi gotong royong. Hubungan antarwarganya terjalin erat karena ikatan batin yang murni, alami, dan kekeluargaan tanpa perhitungan untung-rugi. Menurut Ferdinand Tonnies, bentuk kelompok sosial tersebut dinamakan...",
+                options: ["Gesellschaft (Patembayan)", "Gemeinschaft (Paguyuban)", "Out-group", "Reference group", "Kerumunan ekspresif"],
+                answer: 1,
+                explanation: "Ferdinand Tonnies membagi kelompok menjadi Gemeinschaft (paguyuban: ikatan batin murni, alami, kekeluargaan seperti di desa) dan Gesellschaft (patembayan: ikatan pamrih/kontrak seperti di kota)."
+            },
+            {
+                no: 11,
+                indikator: "Peran pemimpin dalam kelompok sosial",
+                question: "Sebuah tim ekspedisi pendakian gunung menghadapi cuaca buruk di tengah perjalanan dan terjadi perbedaan pendapat antaranggota. Ketua tim segera menenangkan anggota, mengevaluasi situasi, dan mengarahkan tim untuk turun demi keselamatan bersama. Peran utama pemimpin pada ilustrasi tersebut adalah...",
+                options: ["Menciptakan persaingan internal agar anggota tangguh", "Mengambil keputusan strategis dan menjaga keutuhan demi tujuan kelompok", "Membiarkan setiap anggota mencari jalannya sendiri", "Mengutamakan kepentingan pribadi di atas keselamatan tim", "Menghapuskan pembagian tugas dalam kelompok"],
+                answer: 1,
+                explanation: "Pemimpin berperan sebagai pengambil keputusan di saat krisis, koordinator, sekaligus penjaga solidaritas agar tujuan keselamatan kelompok tercapai."
+            },
+            {
+                no: 12,
+                indikator: "Fungsi jaringan sosial",
+                question: "Bima mendapatkan informasi lowongan pekerjaan magang di perusahaan multinasional melalui grup alumni SMA-nya. Ia juga mendapat rekomendasi langsung dari kakak kelas yang sudah bekerja di sana. Fungsi jaringan sosial berdasarkan ilustrasi tersebut adalah...",
+                options: ["Membatasi mobilitas sosial individu", "Menjadi saluran pertukaran informasi dan membuka akses peluang", "Menciptakan konflik antargenerasi alumni", "Menghilangkan kebutuhan akan kompetensi kerja", "Mengisolasi individu dari lingkungan luar"],
+                answer: 1,
+                explanation: "Jaringan sosial berfungsi sebagai jembatan modal sosial yang mempercepat arus informasi dan membuka akses kesempatan/peluang bagi anggotanya."
+            },
+            {
+                no: 13,
+                indikator: "Karakteristik kelompok berdasarkan hubungan kekerabatan",
+                question: "Keluarga besar Bani Prawiro rutin mengadakan acara trah setiap hari raya untuk mempererat silaturahmi antaranggota yang berasal dari satu garis keturunan kakek buyut yang sama. Karakteristik utama kelompok sosial ini adalah...",
+                options: ["Terbentuk berdasarkan perjanjian kontrak kerja", "Ikatan solidaritas didasarkan pada hubungan darah atau keturunan (genealogis)", "Keanggotaannya bersifat sementara dan mudah bubar", "Tidak memiliki ikatan emosional antaranggota", "Dibentuk karena kesamaan tempat bekerja"],
+                answer: 1,
+                explanation: "Kelompok trah/marga merupakan Gemeinschaft by blood (paguyuban karena ikatan darah/keturunan) yang memiliki ikatan batin kuat."
+            },
+            {
+                no: 14,
+                indikator: "Karakteristik komunitas pecinta lingkungan",
+                question: "Komunitas 'Sungai Bersih' beranggotakan pelajar dan mahasiswa dari berbagai latar belakang yang memiliki kepedulian sama terhadap kelestarian ekosistem sungai. Setiap akhir pekan mereka melakukan aksi pungut sampah. Karakteristik kelompok sosial tersebut adalah...",
+                options: ["Terbentuk karena ikatan darah dan keturunan", "Didasari oleh kesamaan minat, kepedulian, dan tujuan bersama", "Memiliki aturan kaku dengan sanksi pidana", "Bersifat tertutup bagi masyarakat umum", "Berorientasi pada keuntungan finansial semata"],
+                answer: 1,
+                explanation: "Komunitas hobi atau kepedulian lingkungan (Gemeinschaft of mind) terbentuk karena kesamaan minat, pemikiran, dan tujuan bersama meskipun berbeda asal-usul."
+            },
+            {
+                no: 15,
+                indikator: "Jenis kelompok sosial berdasarkan profesi",
+                question: "Para dokter di seluruh Indonesia tergabung dalam wadah organisasi Ikatan Dokter Indonesia (IDI) yang berfungsi menjaga standar kompetensi, kode etik, dan kesejahteraan profesi. Berdasarkan pekerjaan/profesinya, IDI termasuk jenis...",
+                options: ["Kelompok volunter", "Kelompok okupasional", "Kelompok primer", "Kelompok patembayan teritorial", "Kelompok semu"],
+                answer: 1,
+                explanation: "Kelompok okupasional adalah kelompok yang muncul karena semakin memudarnya fungsi kekerabatan, beranggotakan orang-orang dengan pekerjaan/profesi sejenis dan memiliki kode etik."
+            },
+            {
+                no: 16,
+                indikator: "Jenis kelompok sosial berdasarkan kesukarelaan",
+                question: "Sekelompok anak muda mendirikan gerakan 'Relawan Literasi Pelosok' atas kesadaran sendiri tanpa paksaan dan tanpa imbalan gaji untuk membantu anak-anak desa belajar membaca. Berdasarkan kesukarelaan keanggotaannya, kelompok ini disebut...",
+                options: ["Kelompok okupasional", "Kelompok volunter", "Kelompok sekunder formal", "Kelompok out-group", "Kelompok kerumunan"],
+                answer: 1,
+                explanation: "Kelompok volunter adalah kelompok yang beranggotakan orang-orang yang mempunyai kepentingan sama dan bekerja secara sukarela demi memenuhi kebutuhan masyarakat tanpa pamrih."
+            },
+            {
+                no: 17,
+                indikator: "Pengaruh kelompok terhadap individu",
+                question: "Sinta sebenarnya lebih suka memakai sepatu lokal yang sederhana. Namun, karena seluruh teman di geng pertemanannya memakai sepatu merek luar negeri yang sedang tren, Sinta memaksakan diri membeli sepatu serupa agar tidak dianggap ketinggalan zaman. Faktor yang memengaruhi perilaku Sinta adalah...",
+                options: ["Akomodasi", "Konformitas terhadap kelompok", "Difusi kebudayaan", "Mobilitas vertikal", "Diferensiasi sosial"],
+                answer: 1,
+                explanation: "Konformitas adalah penyesuaian perilaku, sikap, atau gaya hidup individu agar selaras dengan norma atau tren kelompok supaya diterima oleh kelompoknya."
+            },
+            {
+                no: 18,
+                indikator: "Jenis kelompok semu berdasarkan karakteristiknya",
+                question: "Saat terjadi kecelakaan lalu lintas di jalan raya, puluhan pengendara dan pejalan kaki tiba-tiba berhenti dan mengerumuni lokasi kejadian untuk melihat kondisi korban tanpa adanya perintah atau struktur organisasi. Fenomena sosial tersebut termasuk kelompok semu jenis...",
+                options: ["Publik", "Kerumunan (Crowd)", "Massa terorganisir", "Kelompok sekunder", "Paguyuban"],
+                answer: 1,
+                explanation: "Kerumunan (crowd) adalah kumpulan individu yang hadir secara fisik di suatu tempat yang sama secara kebetulan/sementara, tanpa struktur dan bubar setelah kejadian selesai (casual crowd)."
+            },
+            {
+                no: 19,
+                indikator: "Jenis kelompok semu (Penonton bioskop)",
+                question: "Ratusan orang duduk rapi di dalam studio bioskop untuk menyaksikan pemutaran perdana sebuah film. Mereka memiliki fokus perhatian yang sama terhadap layar, namun tidak saling berinteraksi secara mendalam dan segera bubar saat film berakhir. Berdasarkan tujuan dan perilakunya, penonton bioskop termasuk...",
+                options: ["Kerumunan yang berlawanan dengan hukum (immoral crowd)", "Kerumunan penonton yang direncanakan (spectator crowd)", "Kelompok primer informal", "Publik pengguna media massa", "Paguyuban karena pemikiran"],
+                answer: 1,
+                explanation: "Penonton bioskop atau pertandingan olahraga termasuk formal audience / spectator crowd, yaitu kerumunan yang mempunyai pusat perhatian dan tujuan yang sama namun bersifat pasif."
+            },
+            {
+                no: 20,
+                indikator: "Karakteristik kelompok semu melalui media sosial",
+                question: "Sebuah tagar ajakan donasi darurat untuk korban banjir mendadak viral di media sosial X dan TikTok. Jutaan warganet ikut berkomentar dan membagikan tautan tersebut tanpa pernah saling bertatap muka secara langsung. Karakteristik kelompok semu (publik) pada fenomena ini adalah...",
+                options: ["Terikat oleh struktur kepemimpinan yang resmi dan tetap", "Interaksi terjadi secara tidak langsung melalui media dan perhatian tertuju pada satu isu", "Seluruh anggota berkumpul di satu lokasi geografis yang sama", "Memiliki ikatan batin yang kekal sepanjang hidup", "Terbentuk atas dasar hubungan kekerabatan darah"],
+                answer: 1,
+                explanation: "Publik merupakan kelompok semu yang tidak berkumpul secara fisik, melainkan terhubung melalui alat komunikasi/media massa karena memiliki perhatian pada isu yang sama."
+            },
+            {
+                no: 21,
+                indikator: "Pengertian masalah sosial berdasarkan nilai dan norma",
+                question: "Suatu kondisi dalam masyarakat seperti maraknya aksi balap liar pada malam hari dikategorikan sebagai masalah sosial apabila...",
+                options: ["Hanya dirasakan dampaknya oleh satu individu saja", "Bertentangan dengan nilai dan norma masyarakat serta menimbulkan keresahan kolektif", "Merupakan peristiwa alam murni di luar kendali manusia", "Mendapat dukungan penuh dari seluruh lapisan warga", "Tidak memerlukan tindakan pemecahan bersama"],
+                answer: 1,
+                explanation: "Masalah sosial adalah ketidaksesuaian antara unsur kebudayaan/perilaku dengan nilai dan norma sosial yang berlaku sehingga membahayakan dan meresahkan kehidupan kelompok."
+            },
+            {
+                no: 22,
+                indikator: "Faktor penyebab masalah sosial menurut Soerjono Soekanto",
+                question: "Soerjono Soekanto mengklasifikasikan faktor penyebab masalah sosial ke dalam empat kategori utama, yaitu...",
+                options: ["Politik, hukum, teknologi, dan geografi", "Ekonomis, biologis, psikologis, dan kebudayaan", "Primer, sekunder, tersier, dan kuarter", "Internal, eksternal, struktural, dan kultural", "Individu, kelompok, lembaga, dan negara"],
+                answer: 1,
+                explanation: "Menurut Soerjono Soekanto, 4 sumber/faktor penyebab masalah sosial adalah faktor ekonomis, biologis, psikologis, dan kebudayaan."
+            },
+            {
+                no: 23,
+                indikator: "Teori masalah sosial (Putus sekolah & pengangguran)",
+                question: "Meningkatnya angka putus sekolah dan pengangguran pada masyarakat kelas bawah disebabkan oleh mahalnya biaya pendidikan dan akses lapangan kerja yang hanya dikuasai oleh kelompok pemilik modal. Berdasarkan perspektif sosiologi, masalah sosial ini paling tepat dianalisis menggunakan...",
+                options: ["Teori fungsionalis", "Teori konflik", "Teori interaksionisme simbolik", "Teori evolusi unilinear", "Teori pertukaran sosial"],
+                answer: 1,
+                explanation: "Teori konflik (berakar dari pemikiran Karl Marx) memandang masalah sosial lahir dari ketimpangan struktur kelas dan ketidakadilan distribusi sumber daya antara kelompok dominan dan kelompok lemah."
+            },
+            {
+                no: 24,
+                indikator: "Teori masalah sosial (Ketidakefektifan lembaga pemerintah)",
+                question: "Saat terjadi bencana banjir bandang, penyaluran bantuan logistik terlambat akibat tumpang tindih kewenangan dan lemahnya koordinasi antarlembaga pemerintah daerah. Teori masalah sosial yang sesuai untuk menganalisis kasus kegagalan peran lembaga tersebut adalah...",
+                options: ["Teori labeling", "Teori fungsionalis", "Teori konflik kelas", "Teori anomie", "Teori subkultur menyimpang"],
+                answer: 1,
+                explanation: "Teori fungsionalis mengibaratkan masyarakat seperti organisme; masalah sosial muncul ketika salah satu bagian/lembaga sosial tidak menjalankan fungsinya dengan baik sehingga mengganggu keseimbangan sistem."
+            },
+            {
+                no: 25,
+                indikator: "Teori masalah sosial (Tawuran remaja)",
+                question: "Seorang remaja yang awalnya penurut berubah menjadi sering terlibat tawuran antarpelajar setelah bergaul intensif dengan kelompok senior di luar sekolah yang menganggap kekerasan sebagai simbol keberanian. Analisis yang paling tepat untuk kasus ini adalah...",
+                options: ["Teori patologi sosial", "Teori interaksionisme simbolik (asosiasi diferensial)", "Teori disorganisasi biologis", "Teori determinisme ekonomi", "Teori fungsionalisme struktural"],
+                answer: 1,
+                explanation: "Dalam perspektif interaksionisme simbolik (khususnya Differential Association oleh Edwin Sutherland), perilaku menyimpang seperti tawuran dipelajari melalui proses interaksi dan komunikasi intim dalam kelompok sebaya yang menyimpang."
+            },
+            {
+                no: 26,
+                indikator: "Teori masalah sosial (Korupsi pejabat)",
+                question: "Seorang pejabat publik melakukan tindak pidana korupsi dana bantuan sosial karena terobsesi memiliki gaya hidup mewah dan kekayaan instan tanpa mau menempuh cara-cara yang sah sesuai aturan hukum. Menurut Robert K. Merton, penyimpangan ini dijelaskan oleh...",
+                options: ["Teori labeling", "Teori anomie (ketegangan antara tujuan budaya dan cara institusional)", "Teori konflik antargenerasi", "Teori evolusi sosial", "Teori disorganisasi keluarga"],
+                answer: 1,
+                explanation: "Teori Anomie Robert K. Merton menjelaskan bahwa ketika masyarakat menekankan tujuan sukses materi (cultural goals) tetapi individu menempuh cara-cara tidak sah seperti korupsi (innovation), terjadilah ketegangan/anomie."
+            },
+            {
+                no: 27,
+                indikator: "Faktor psikologis penyebab masalah sosial (Perundungan)",
+                question: "Kasus perundungan (bullying) di sekolah sering kali dilakukan oleh siswa yang mengalami tekanan batin, trauma kekerasan di rumah, serta ketidakmampuan mengendalikan emosi sehingga melampiaskannya kepada teman yang lebih lemah. Kasus ini menunjukkan penyebab masalah sosial dari faktor...",
+                options: ["Biologis", "Psikologis", "Geografis", "Ekonomis", "Demografis"],
+                answer: 1,
+                explanation: "Trauma masa lalu, gangguan emosi, stres berat, dan ketidakstabilan mental merupakan bagian dari faktor psikologis penyebab masalah sosial."
+            },
+            {
+                no: 28,
+                indikator: "Faktor penyebab masalah sosial (Kasus sosial)",
+                question: "Masuknya arus budaya asing melalui internet tanpa penyaringan membuat sebagian generasi muda meniru gaya hidup hedonis dan mengabaikan norma kesopanan lokal. Masalah sosial ini dipicu oleh faktor...",
+                options: ["Biologis", "Kebudayaan", "Psikologis", "Klimatologis", "Genetis"],
+                answer: 1,
+                explanation: "Ketidaksesuaian antara nilai budaya baru yang masuk dengan nilai/norma budaya lama yang dianut masyarakat termasuk faktor kebudayaan."
+            },
+            {
+                no: 29,
+                indikator: "Bentuk masalah sosial (Perbedaan promosi jabatan)",
+                question: "Di sebuah perusahaan swasta, karyawan perempuan yang memiliki prestasi kerja setara dengan karyawan laki-laki sering kali tidak dipromosikan ke jabatan manajer puncak karena anggapan bahwa perempuan kurang tegas memimpin. Fenomena ini merupakan bentuk masalah sosial berupa...",
+                options: ["Kesenjangan digital", "Ketidakadilan dan diskriminasi gender", "Kemiskinan absolut", "Disorganisasi keluarga", "Kriminalitas kerah biru"],
+                answer: 1,
+                explanation: "Pembatasan kesempatan karier berdasarkan jenis kelamin (fenomena glass ceiling) merupakan bentuk ketidakadilan dan diskriminasi gender."
+            },
+            {
+                no: 30,
+                indikator: "Bentuk masalah sosial (Keterbatasan akses daerah terpencil)",
+                question: "Masyarakat di wilayah kepulauan terpencil masih kesulitan mendapatkan layanan dokter spesialis dan fasilitas pendidikan menengah yang layak dibandingkan masyarakat di ibu kota provinsi. Kondisi ini menggambarkan bentuk masalah sosial berupa...",
+                options: ["Kesenjangan sosial dan ketimpangan pembangunan", "Kenakalan remaja", "Kriminalitas terorganisir", "Gegar budaya (culture shock)", "Konflik horizontal"],
+                answer: 1,
+                explanation: "Perbedaan mencolok dalam akses terhadap layanan dasar (pendidikan dan kesehatan) antarwilayah merupakan wujud nyata kesenjangan sosial akibat ketimpangan pembangunan."
+            },
+            {
+                no: 31,
+                indikator: "Kemiskinan sebagai masalah sosial",
+                question: "Berdasarkan data statistik, tingginya angka kemiskinan di suatu wilayah berkaitan erat dengan rendahnya kepemilikan lahan, sulitnya akses permodalan bank, dan minimnya fasilitas pelatihan kerja bagi warga prasejahtera. Analisis yang tepat mengenai kemiskinan pada kasus tersebut adalah...",
+                options: ["Kemiskinan semata-mata disebabkan oleh sifat malas individu", "Kemiskinan merupakan masalah struktural akibat ketimpangan akses terhadap sumber daya", "Kemiskinan tidak memiliki hubungan dengan kebijakan ekonomi", "Kemiskinan hanya terjadi pada masyarakat yang tinggal di kota besar", "Kemiskinan dapat selesai dengan sendirinya tanpa intervensi kebijakan"],
+                answer: 1,
+                explanation: "Kemiskinan yang terjadi akibat sulitnya akses permodalan, lahan, dan pendidikan menunjukkan kemiskinan struktural, yakni ketimpangan akses terhadap sumber daya ekonomi."
+            },
+            {
+                no: 32,
+                indikator: "Alasan kriminalitas dikategorikan sebagai masalah sosial",
+                question: "Data kepolisian menunjukkan peningkatan kasus pencurian kendaraan bermotor dan penipuan daring dalam setahun terakhir. Kriminalitas dikategorikan sebagai masalah sosial karena...",
+                options: ["Dilakukan oleh kelompok masyarakat berpendidikan tinggi", "Melanggar norma hukum, merugikan hak orang lain, serta mengancam rasa aman masyarakat", "Hanya terjadi pada saat kondisi ekonomi sedang stabil", "Merupakan bentuk kreativitas individu dalam bertahan hidup", "Tidak memerlukan sanksi hukum dari aparat berwenang"],
+                answer: 1,
+                explanation: "Kriminalitas adalah perilaku melanggar hukum pidana yang secara langsung mengancam ketertiban, keamanan, dan hak-hak warga sehingga menjadi masalah sosial."
+            },
+            {
+                no: 33,
+                indikator: "Hubungan kemiskinan dan kriminalitas",
+                question: "Ketika terjadi gelombang pemutusan hubungan kerja (PHK) massal yang meningkatkan angka kemiskinan di perkotaan, tercatat pula kenaikan kasus pencurian kebutuhan pokok. Keterkaitan antara kemiskinan dan kriminalitas pada kasus tersebut adalah...",
+                options: ["Kriminalitas selalu menyebabkan hilangnya kemiskinan di kota", "Tekanan ekonomi akibat kemiskinan mendorong sebagian individu menempuh jalan pintas melanggar hukum", "Orang yang miskin secara otomatis memiliki bakat kriminal sejak lahir", "Kemiskinan hanya memicu kejahatan kerah putih berskala besar", "Tidak ada kaitan antara pemenuhan kebutuhan dasar dengan tingkat kejahatan"],
+                answer: 1,
+                explanation: "Kemiskinan dan pengangguran menciptakan tekanan ekonomi yang berat (desakan kebutuhan hidup), yang jika tidak diimbangi kontrol sosial kuat dapat mendorong terjadinya kriminalitas."
+            },
+            {
+                no: 34,
+                indikator: "Bentuk masalah sosial (Penyimpangan proyek pembangunan)",
+                question: "Seorang oknum pejabat dinas tata kota bekerja sama dengan kontraktor untuk mengurangi kualitas aspal jalan demi mengambil selisih anggaran proyek infrastruktur untuk keuntungan pribadi. Kasus ini merupakan bentuk masalah sosial berupa...",
+                options: ["Korupsi dan penyalahgunaan wewenang", "Kemiskinan kultural", "Kenakalan remaja", "Ketimpangan gender", "Disorganisasi keluarga"],
+                answer: 1,
+                explanation: "Pengurangan spesifikasi proyek (mark up/downgrade) untuk memperkaya diri sendiri menggunakan jabatan adalah bentuk korupsi dan penyalahgunaan kekuasaan."
+            },
+            {
+                no: 35,
+                indikator: "Bentuk-bentuk kriminalitas",
+                question: "Seorang direktur perusahaan multinasional memanipulasi laporan keuangan dan melakukan penggelapan pajak bernilai puluhan miliar rupiah dengan memanfaatkan celah hukum. Berdasarkan pelakunya, kejahatan tersebut dikategorikan sebagai...",
+                options: ["Blue collar crime (kejahatan kerah biru)", "White collar crime (kejahatan kerah putih)", "Victimless crime (kejahatan tanpa korban)", "Street crime (kejahatan jalanan)", "Cyber bullying"],
+                answer: 1,
+                explanation: "White collar crime (kejahatan kerah putih) adalah kejahatan yang dilakukan oleh orang-orang terhormat dan berstatus sosial/jabatan tinggi dalam lingkup pekerjaannya (korupsi, penggelapan pajak, manipulasi saham)."
+            },
+            {
+                no: 36,
+                indikator: "Bentuk-bentuk kemiskinan",
+                question: "Pak Andi memiliki penghasilan Rp5.000.000 per bulan yang sebenarnya cukup untuk memenuhi kebutuhan sandang, pangan, dan papan dasar. Namun, karena ia tinggal di kompleks perumahan elit yang rata-rata warganya berpenghasilan puluhan juta rupiah, Pak Andi tetap tergolong kurang mampu di lingkungannya. Kondisi Pak Andi disebut...",
+                options: ["Kemiskinan absolut", "Kemiskinan relatif", "Kemiskinan alamiah", "Kemiskinan biologis", "Kemiskinan kronis"],
+                answer: 1,
+                explanation: "Kemiskinan relatif adalah kondisi miskin yang diukur berdasarkan perbandingan tingkat kesejahteraan seseorang dengan standar rata-rata masyarakat di sekitarnya."
+            },
+            {
+                no: 37,
+                indikator: "Penyebab kesenjangan sosial",
+                question: "Pembangunan kawasan industri dan pusat bisnis yang hanya terfokus di Pulau Jawa selama puluhan tahun menyebabkan perbedaan tingkat pendapatan dan infrastruktur yang mencolok dibandingkan wilayah Indonesia bagian timur. Penyebab utama kesenjangan sosial pada kasus tersebut adalah...",
+                options: ["Perbedaan kondisi iklim dan curah hujan", "Kebijakan pembangunan yang tidak merata dan terpusat", "Rendahnya minat masyarakat daerah untuk bekerja", "Kesamaan latar belakang budaya antarwilayah", "Tingginya angka migrasi masuk ke desa"],
+                answer: 1,
+                explanation: "Kesenjangan sosial-ekonomi antarwilayah sering kali bersumber dari kebijakan pembangunan yang terpusat (sentralistik) sehingga distribusi infrastruktur dan investasi tidak merata."
+            },
+            {
+                no: 38,
+                indikator: "Upaya mengatasi masalah sosial (Pencemaran sungai)",
+                question: "Air sungai di kawasan padat penduduk tercemar berat akibat pembuangan limbah cair industri rumahan tahu-tempe dan sampah rumah tangga. Solusi komprehensif dan berkelanjutan untuk mengatasi masalah sosial tersebut adalah...",
+                options: ["Menutup seluruh usaha rumahan warga secara permanen tanpa kompensasi", "Membangun Instalasi Pengolahan Air Limbah (IPAL) komunal, edukasi warga, dan penegakan sanksi", "Memindahkan seluruh penduduk ke kota lain", "Membiarkan aliran sungai membersihkan limbahnya sendiri saat musim hujan", "Melarang warga menggunakan air bersih untuk keperluan sehari-hari"],
+                answer: 1,
+                explanation: "Penanganan pencemaran lingkungan memerlukan solusi preventif dan represif sekaligus: penyediaan fasilitas IPAL komunal agar usaha tetap jalan tanpa mencemari, edukasi pengelolaan sampah, serta sanksi tegas bagi pelanggar."
+            },
+            {
+                no: 39,
+                indikator: "Dampak negatif media massa",
+                question: "Tayangan gaya hidup mewah para selebritas dan iklan produk secara masif di media sosial mendorong banyak remaja berperilaku konsumtif, memaksakan diri membeli barang bermerek di luar kemampuan ekonomi keluarga, serta mudah terpapar berita bohong (hoaks). Dampak negatif media massa yang tampak pada kasus tersebut adalah...",
+                options: ["Meningkatnya kesadaran literasi digital remaja", "Mendorong gaya hidup konsumerisme dan melemahkan daya kritis terhadap informasi", "Memperkuat solidaritas sosial antaranggota keluarga", "Menurunkan tingkat persaingan status sosial", "Meningkatkan produktivitas ekonomi rumah tangga"],
+                answer: 1,
+                explanation: "Media massa dan media sosial dapat membawa dampak negatif berupa budaya konsumerisme (gaya hidup boros demi gengsi) serta penyebaran disinformasi/hoaks."
+            },
+            {
+                no: 40,
+                indikator: "Upaya pemerintah mengatasi pengangguran dan kemiskinan",
+                question: "Untuk menekan angka pengangguran usia produktif dan mengentaskan kemiskinan secara berkelanjutan, upaya strategis yang paling tepat dilakukan pemerintah adalah...",
+                options: ["Memberikan bantuan tunai setiap hari tanpa batas waktu", "Menyelenggarakan pelatihan vokasi berbasis kebutuhan industri dan memberikan akses modal UMKM", "Membatasi jumlah lulusan sekolah menengah dan perguruan tinggi", "Melarang berdirinya usaha mikro di kawasan perkotaan", "Menghapuskan seluruh program jaminan sosial kesehatan"],
+                answer: 1,
+                explanation: "Upaya pemberdayaan (empowerment) melalui pelatihan keterampilan vokasi dan dukungan modal/pendampingan UMKM menciptakan kemandirian ekonomi jangka panjang dibandingkan sekadar bantuan konsumtif."
+            }
+        ];
+
+        // ==========================================
+        // STATE MANAGEMENT & LOGIKA APLIKASI
+        // ==========================================
+        let currentTab = 'materi';
+        let currentCardIndex = 0;
+        let currentCards = [...flashcardData];
+        
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null); // Menyimpan indeks jawaban user (0-4)
+
+        // Toggle Dark Mode
+        function toggleDarkMode() {
+            const html = document.documentElement;
+            const isDark = html.classList.toggle('dark');
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+            updateThemeIcons(isDark);
+        }
+
+        function updateThemeIcons(isDark) {
+            document.querySelectorAll('.dark-icon').forEach(el => {
+                el.innerText = isDark ? '☀️' : '🌙';
+            });
+        }
+
+        function initTheme() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
+            if (isDark) {
+                document.documentElement.classList.add('dark');
+            }
+            updateThemeIcons(isDark);
+        }
+
+        // 1. Navigasi Tab
+        function switchTab(tabName) {
+            currentTab = tabName;
+            ['materi', 'flashcard', 'kuis'].forEach(t => {
+                document.getElementById(`view-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`btn-${t}`);
+                btn.classList.remove('tab-active');
+                btn.classList.add('text-slate-600', 'dark:text-slate-300');
+            });
+
+            document.getElementById(`view-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabName}`);
+            activeBtn.classList.add('tab-active');
+            activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
+        }
+
+        // 2. Render Materi Peta Hafalan
+        function renderMateri(filter = 'all') {
+            const container = document.getElementById('materi-container');
+            container.innerHTML = '';
+
+            const filtered = filter === 'all' ? materiData : materiData.filter(m => m.bab === filter);
+
+            filtered.forEach(item => {
+                const badgeColor = item.bab === 'bab1' 
+                    ? 'bg-indigo-100 dark:bg-indigo-950 text-indigo-700 dark:text-indigo-300' 
+                    : 'bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300';
+                const card = document.createElement('div');
+                card.className = 'bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-sm hover:shadow-md transition flex flex-col justify-between';
+                card.innerHTML = `
+                    <div>
+                        <div class="flex items-center justify-between gap-2 mb-2.5">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${badgeColor}">Kisi-Kisi ${item.no}</span>
+                            <span class="text-[11px] font-semibold text-slate-400 dark:text-slate-500 uppercase">${item.bab === 'bab1' ? 'Bab 1' : 'Bab 2'}</span>
+                        </div>
+                        <h3 class="font-bold text-slate-900 dark:text-white text-base sm:text-lg mb-3">${item.title}</h3>
+                        <ul class="space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+                            ${item.summary.map(point => `<li class="flex items-start gap-2"><span class="text-indigo-500 dark:text-indigo-400 font-bold mt-0.5">•</span><span>${point}</span></li>`).join('')}
+                        </ul>
+                    </div>
+                    <div class="bg-amber-50 dark:bg-amber-950/50 border border-amber-200/80 dark:border-amber-800/60 rounded-xl p-3 text-xs text-amber-900 dark:text-amber-200 font-medium">
+                        ${item.trick}
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterMateri(bab) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.remove('bg-white', 'text-indigo-700', 'font-bold', 'shadow-sm');
+                btn.classList.add('bg-indigo-500/40', 'text-white', 'font-semibold');
+            });
+            event.target.classList.remove('bg-indigo-500/40', 'text-white', 'font-semibold');
+            event.target.classList.add('bg-white', 'text-indigo-700', 'font-bold', 'shadow-sm');
+            renderMateri(bab);
+        }
+
+        // 3. Logika Flashcard
+        function updateFlashcard() {
+            const box = document.getElementById('flashcard-box');
+            box.classList.remove('flipped');
+            
+            const item = currentCards[currentCardIndex];
+            document.getElementById('fc-counter').innerText = `Kartu ${currentCardIndex + 1} / ${currentCards.length}`;
+            document.getElementById('fc-bab').innerText = item.bab;
+            document.getElementById('fc-badge').innerText = item.no;
+            document.getElementById('fc-front-text').innerText = item.front;
+            document.getElementById('fc-back-text').innerText = item.back;
+            document.getElementById('fc-trick').innerText = item.trick;
+        }
+
+        function flipCard() {
+            document.getElementById('flashcard-box').classList.toggle('flipped');
+        }
+
+        function nextCard() {
+            currentCardIndex = (currentCardIndex + 1) % currentCards.length;
+            updateFlashcard();
+        }
+
+        function prevCard() {
+            currentCardIndex = (currentCardIndex - 1 + currentCards.length) % currentCards.length;
+            updateFlashcard();
+        }
+
+        function shuffleCards() {
+            currentCards.sort(() => Math.random() - 0.5);
+            currentCardIndex = 0;
+            updateFlashcard();
+        }
+
+        // 4. Logika Kuis 40 Soal
+        function renderQuestionNav() {
+            const grid = document.getElementById('question-nav-grid');
+            grid.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.innerText = q.no;
+                
+                let baseClass = "h-8 w-full rounded-lg text-xs font-bold transition flex items-center justify-center border ";
+                
+                if (idx === currentQuestionIndex) {
+                    baseClass += "ring-2 ring-indigo-600 dark:ring-indigo-400 ring-offset-1 dark:ring-offset-slate-900 ";
+                }
+
+                if (userAnswers[idx] === null) {
+                    baseClass += "bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700";
+                } else if (userAnswers[idx] === q.answer) {
+                    baseClass += "bg-emerald-500 text-white border-emerald-600";
+                } else {
+                    baseClass += "bg-rose-500 text-white border-rose-600";
+                }
+
+                btn.className = baseClass;
+                btn.onclick = () => {
+                    currentQuestionIndex = idx;
+                    renderQuestion();
+                };
+                grid.appendChild(btn);
+            });
+        }
+
+        function renderQuestion() {
+            const q = quizData[currentQuestionIndex];
+            const answered = userAnswers[currentQuestionIndex] !== null;
+
+            document.getElementById('q-number-badge').innerText = `Soal No. ${q.no} dari 40`;
+            document.getElementById('q-kisi-badge').innerText = `Kisi-Kisi No. ${q.no}: ${q.indikator}`;
+            document.getElementById('q-text').innerText = q.question;
+
+            const optionsContainer = document.getElementById('q-options');
+            optionsContainer.innerHTML = '';
+
+            const letters = ['A', 'B', 'C', 'D', 'E'];
+
+            q.options.forEach((optText, optIdx) => {
+                const btn = document.createElement('button');
+                btn.disabled = answered;
+                
+                let btnStyle = "w-full text-left p-3.5 sm:p-4 rounded-xl border-2 transition flex items-start gap-3 text-sm sm:text-base ";
+
+                if (!answered) {
+                    btnStyle += "border-slate-200 dark:border-slate-700 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50/40 dark:hover:bg-indigo-950/40 bg-white dark:bg-slate-800/60 text-slate-700 dark:text-slate-200 cursor-pointer";
+                } else {
+                    if (optIdx === q.answer) {
+                        btnStyle += "border-emerald-500 bg-emerald-50 dark:bg-emerald-950/60 text-emerald-900 dark:text-emerald-200 font-semibold";
+                    } else if (optIdx === userAnswers[currentQuestionIndex]) {
+                        btnStyle += "border-rose-500 bg-rose-50 dark:bg-rose-950/60 text-rose-900 dark:text-rose-200";
+                    } else {
+                        btnStyle += "border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/30 text-slate-400 dark:text-slate-500 opacity-70";
+                    }
+                }
+
+                btn.className = btnStyle;
+                btn.innerHTML = `
+                    <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
+                        answered && optIdx === q.answer ? 'bg-emerald-500 text-white' :
+                        answered && optIdx === userAnswers[currentQuestionIndex] ? 'bg-rose-500 text-white' :
+                        'bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200'
+                    }">${letters[optIdx]}</span>
+                    <span class="pt-0.5">${optText}</span>
+                `;
+
+                btn.onclick = () => selectAnswer(optIdx);
+                optionsContainer.appendChild(btn);
+            });
+
+            // Pembahasan
+            const expBox = document.getElementById('q-explanation');
+            if (answered) {
+                const isCorrect = userAnswers[currentQuestionIndex] === q.answer;
+                expBox.classList.remove(
+                    'hidden', 
+                    'bg-emerald-50', 'dark:bg-emerald-950/60', 'border-emerald-200', 'dark:border-emerald-800', 'text-emerald-900', 'dark:text-emerald-200',
+                    'bg-rose-50', 'dark:bg-rose-950/60', 'border-rose-200', 'dark:border-rose-800', 'text-rose-900', 'dark:text-rose-200'
+                );
+                
+                if (isCorrect) {
+                    expBox.classList.add('bg-emerald-50', 'dark:bg-emerald-950/60', 'border-emerald-200', 'dark:border-emerald-800', 'text-emerald-900', 'dark:text-emerald-200');
+                    expBox.innerHTML = `<div class="font-bold mb-1">✅ Jawaban Kamu Benar!</div><p>${q.explanation}</p>`;
+                } else {
+                    expBox.classList.add('bg-rose-50', 'dark:bg-rose-950/60', 'border-rose-200', 'dark:border-rose-800', 'text-rose-900', 'dark:text-rose-200');
+                    expBox.innerHTML = `<div class="font-bold mb-1">❌ Kurang Tepat (Kunci: ${letters[q.answer]})</div><p>${q.explanation}</p>`;
+                }
+            } else {
+                expBox.classList.add('hidden');
+            }
+
+            // Update tombol prev/next
+            document.getElementById('btn-prev-q').disabled = currentQuestionIndex === 0;
+            document.getElementById('btn-next-q').innerText = currentQuestionIndex === quizData.length - 1 ? 'Selesai 🎉' : 'Soal Berikutnya →';
+
+            renderQuestionNav();
+            updateScoreboard();
+        }
+
+        function selectAnswer(optIdx) {
+            if (userAnswers[currentQuestionIndex] !== null) return;
+            userAnswers[currentQuestionIndex] = optIdx;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function updateScoreboard() {
+            let correct = 0;
+            let wrong = 0;
+            let answeredCount = 0;
+
+            userAnswers.forEach((ans, idx) => {
+                if (ans !== null) {
+                    answeredCount++;
+                    if (ans === quizData[idx].answer) correct++;
+                    else wrong++;
+                }
+            });
+
+            const score = Math.round((correct / quizData.length) * 100);
+            document.getElementById('score-correct').innerText = correct;
+            document.getElementById('score-wrong').innerText = wrong;
+            document.getElementById('score-final').innerText = score;
+            document.getElementById('quiz-progress-text').innerText = `Terjawab: ${answeredCount}/40`;
+        }
+
+        function resetQuiz() {
+            userAnswers = new Array(quizData.length).fill(null);
+            currentQuestionIndex = 0;
+            renderQuestion();
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.onload = () => {
+            initTheme();
+            renderMateri('all');
+            updateFlashcard();
+            renderQuestion();
+        };
+    </script>
+</body>
+</html>
